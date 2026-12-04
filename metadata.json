@@ -1,0 +1,6 @@
+{
+  "name": "RajMusicBox",
+  "description": "Smart Music Tools for Everyone. Free online music calculators, BPM counter, metronome, audio engineering utilities, and practice tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

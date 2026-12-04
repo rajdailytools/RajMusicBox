@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RajMusicBox — Smart Music Tools for Everyone</title>
+    <meta
+      name="description"
+      content="Explore free online music calculators, BPM counter, metronome, audio engineering utilities, and music theory tools at RajMusicBox."
+    />
+    <link rel="canonical" href="https://rajmusicbox.tools/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RajMusicBox" />
+    <meta property="og:title" content="RajMusicBox — Smart Music Tools for Everyone" />
+    <meta
+      property="og:description"
+      content="Explore free online music calculators, BPM counter, metronome, audio engineering utilities, and music theory tools at RajMusicBox."
+    />
+    <meta property="og:url" content="https://rajmusicbox.tools/" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="RajMusicBox — Smart Music Tools for Everyone" />
+    <meta
+      name="twitter:description"
+      content="Explore free online music calculators, BPM counter, metronome, audio engineering utilities, and music theory tools at RajMusicBox."
+    />
+
+    <!-- Typography: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent flash of wrong theme -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('rajmusicbox-theme');
+          if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Base Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "RajMusicBox",
+        "url": "https://rajmusicbox.tools/",
+        "description": "Smart Music Tools for Everyone. Free online music calculators, audio utilities, and music production tools.",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://rajmusicbox.tools/tools?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      }
+    </script>
+  </head>
+  <body class="bg-[#FFFDF7] text-[#171717] dark:bg-[#0F0F12] dark:text-[#F5F5F7] antialiased selection:bg-[#7C3AED]/20 selection:text-[#7C3AED] dark:selection:bg-[#A78BFA]/25 dark:selection:text-[#DDD6FE]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
