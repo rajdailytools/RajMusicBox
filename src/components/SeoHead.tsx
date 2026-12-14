@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const SITE_ORIGIN = 'https://rajmusicbox.tools';
+const SITE_ORIGIN = 'https://rajmusicbox.online';
 
 export interface BreadcrumbItem {
   name: string;

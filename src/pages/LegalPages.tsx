@@ -83,7 +83,7 @@ export function PrivacyPolicyPage() {
       seoDescription="Read the RajMusicBox Privacy Policy to understand how our browser-based music tools handle local storage, privacy, and third-party services."
       path="/privacy-policy"
       updatedLabel="Last updated: 2026"
-      intro="RajMusicBox (rajmusicbox.tools) values your privacy. Most tools on this website perform all calculations and audio synthesis directly inside your browser without requiring user accounts."
+      intro="RajMusicBox (rajmusicbox.online) values your privacy. Most tools on this website perform all calculations and audio synthesis directly inside your browser without requiring user accounts."
       sections={[
         {
           heading: '1. Local Browser Processing & Storage',
@@ -129,7 +129,7 @@ export function TermsPage() {
       seoDescription="Review the Terms and Conditions governing your use of the online music calculators and audio tools on RajMusicBox."
       path="/terms-and-conditions"
       updatedLabel="Last updated: 2026"
-      intro="By accessing and using RajMusicBox (rajmusicbox.tools), you agree to the following terms governing use of our online music utilities, calculators, and educational guides."
+      intro="By accessing and using RajMusicBox (rajmusicbox.online), you agree to the following terms governing use of our online music utilities, calculators, and educational guides."
       sections={[
         {
           heading: '1. Permitted Use',
@@ -174,7 +174,7 @@ export function DisclaimerPage() {
       seoDescription="Important information regarding calculation accuracy, audio playback volume safety, and educational use on RajMusicBox."
       path="/disclaimer"
       updatedLabel="Last updated: 2026"
-      intro="The tools, formulas, and educational articles published on RajMusicBox (rajmusicbox.tools) are provided for general musical, production, and educational reference."
+      intro="The tools, formulas, and educational articles published on RajMusicBox (rajmusicbox.online) are provided for general musical, production, and educational reference."
       sections={[
         {
           heading: '1. Calculation & Technical Estimates',

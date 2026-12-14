@@ -1,128 +1,103 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://rajmusicbox.tools/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <loc>https://rajmusicbox.online/</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://rajmusicbox.tools/tools</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://rajmusicbox.online/tools</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://rajmusicbox.tools/categories</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <loc>https://rajmusicbox.online/categories</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://rajmusicbox.tools/categories/music-theory</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://rajmusicbox.online/categories/music-theory</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://rajmusicbox.tools/categories/tempo-and-rhythm</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://rajmusicbox.online/categories/tempo-and-rhythm</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://rajmusicbox.tools/categories/audio-engineering</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://rajmusicbox.online/categories/audio-engineering</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://rajmusicbox.tools/categories/music-production</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://rajmusicbox.online/categories/music-production</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://rajmusicbox.tools/categories/music-practice</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://rajmusicbox.online/categories/music-practice</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://rajmusicbox.tools/categories/guitar-and-piano</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://rajmusicbox.online/categories/guitar-and-piano</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://rajmusicbox.tools/tools/bpm-counter</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://rajmusicbox.online/tools/bpm-counter</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://rajmusicbox.tools/tools/metronome</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://rajmusicbox.online/tools/metronome</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://rajmusicbox.tools/tools/song-duration-calculator</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://rajmusicbox.online/tools/song-duration-calculator</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://rajmusicbox.tools/tools/music-key-calculator</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://rajmusicbox.online/tools/music-key-calculator</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://rajmusicbox.tools/tools/frequency-to-note</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://rajmusicbox.online/tools/frequency-to-note</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://rajmusicbox.tools/tools/musical-interval-calculator</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://rajmusicbox.online/tools/musical-interval-calculator</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://rajmusicbox.tools/tools/tempo-converter</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://rajmusicbox.online/tools/tempo-converter</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://rajmusicbox.tools/tools/note-duration-calculator</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://rajmusicbox.online/tools/note-duration-calculator</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://rajmusicbox.tools/tools/practice-time-tracker</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://rajmusicbox.online/tools/practice-time-tracker</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://rajmusicbox.tools/tools/audio-sample-rate-calculator</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://rajmusicbox.online/tools/audio-sample-rate-calculator</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://rajmusicbox.tools/about</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://rajmusicbox.online/about</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://rajmusicbox.tools/contact</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <loc>https://rajmusicbox.online/contact</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://rajmusicbox.tools/privacy-policy</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
+    <loc>https://rajmusicbox.online/privacy-policy</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://rajmusicbox.tools/terms-and-conditions</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
+    <loc>https://rajmusicbox.online/terms-and-conditions</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://rajmusicbox.tools/disclaimer</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
+    <loc>https://rajmusicbox.online/disclaimer</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://rajmusicbox.tools/advertising-policy</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
+    <loc>https://rajmusicbox.online/advertising-policy</loc>
+    <lastmod>2026-12-14</lastmod>
   </url>
 </urlset>

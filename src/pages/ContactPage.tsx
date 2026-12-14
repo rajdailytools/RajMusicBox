@@ -187,7 +187,7 @@ export function ContactPage() {
               Online Platform Support
             </h2>
             <p className="text-sm leading-relaxed text-[#525252] dark:text-[#A1A1AA]">
-              RajMusicBox operates online at <span className="font-mono text-xs">rajmusicbox.tools</span>. Use this contact form for tool requests, accuracy feedback, and website inquiries.
+              RajMusicBox operates online at <span className="font-mono text-xs">rajmusicbox.online</span>. Use this contact form for tool requests, accuracy feedback, and website inquiries.
             </p>
           </div>
 

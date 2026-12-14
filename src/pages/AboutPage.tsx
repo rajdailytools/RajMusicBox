@@ -32,7 +32,7 @@ export function AboutPage() {
           Smart Music Tools for Everyone
         </h1>
         <p className="mt-4 text-base sm:text-lg leading-relaxed text-[#525252] dark:text-[#A1A1AA]">
-          RajMusicBox (<span className="font-mono text-sm">rajmusicbox.tools</span>) is an independent online platform dedicated to clean, accurate, browser-based music calculators, rhythm instruments, and audio engineering utilities.
+          RajMusicBox (<span className="font-mono text-sm">rajmusicbox.online</span>) is an independent online platform dedicated to clean, accurate, browser-based music calculators, rhythm instruments, and audio engineering utilities.
         </p>
       </header>
 

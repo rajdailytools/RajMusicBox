@@ -19,7 +19,7 @@ export function Footer() {
               producers, students, and educators.
             </p>
             <p className="text-xs font-mono text-[#737373] dark:text-[#71717A]">
-              rajmusicbox.tools
+              rajmusicbox.online
             </p>
           </div>
 

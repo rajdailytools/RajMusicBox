@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rajmusicbox.tools/sitemap.xml
+Sitemap: https://rajmusicbox.online/sitemap.xml
