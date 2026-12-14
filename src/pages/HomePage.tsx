@@ -476,8 +476,13 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* Adsterra Native Banner between How It Works and Music Learning & Guides */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+        <AdSlot placement="home-native-guides" />
+      </div>
+
       {/* SECTION 10: MUSIC LEARNING AND GUIDES SECTION */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
             <p className="text-sm font-semibold text-[#7C3AED] dark:text-[#A78BFA]">

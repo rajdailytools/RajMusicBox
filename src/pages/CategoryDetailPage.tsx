@@ -106,6 +106,8 @@ export function CategoryDetailPage() {
         </div>
       )}
 
+      <AdSlot placement="category-after-tools" />
+
       {/* Other Categories */}
       <section className="mt-16 pt-12 border-t border-[#E7E5E0] dark:border-[#24242E]">
         <h2 className="text-xl font-bold text-[#171717] dark:text-[#F5F5F7] mb-5">

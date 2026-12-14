@@ -102,87 +102,95 @@ export function ToolPageLayout({ tool, children }: ToolPageLayoutProps) {
         {children}
       </section>
 
-      {/* Designated Adsterra Placement #3: Below Tool Interface */}
-      <AdSlot placement="tool-below-interface" />
+      {/* Designated Adsterra Placement #3: Below Tool Interface (generous spacing away from interactive audio/calculator controls) */}
+      <AdSlot placement="tool-below-interface" className="mt-12 mb-6" />
 
-      {/* 8. How to Use Section */}
-      <section className="mt-14 pt-10 border-t border-[#EFECE5] dark:border-[#22222B]">
-        <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#171717] dark:text-[#F5F5F7] mb-5">
-          How to Use the {tool.name}
-        </h2>
-        <ol className="space-y-3.5">
-          {tool.howToUse.map((step, index) => (
-            <li
-              key={step}
-              className="flex items-start gap-3.5 rounded-2xl border border-[#EFECE5] dark:border-[#24242E] bg-white dark:bg-[#18181D] px-5 py-4"
-            >
-              <span className="font-mono text-sm font-bold text-[#7C3AED] dark:text-[#A78BFA] shrink-0 pt-0.5">
-                0{index + 1}
-              </span>
-              <span className="text-sm sm:text-base leading-relaxed text-[#404040] dark:text-[#D4D4D8]">
-                {step}
-              </span>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {/* 9. Formula and Calculation Explanation & 10. Practical Example */}
-      <section className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-7 rounded-2xl border border-[#E7E5E0] dark:border-[#27272F] bg-white dark:bg-[#18181D] p-6">
-          <h2 className="text-lg sm:text-xl font-bold text-[#171717] dark:text-[#F5F5F7]">
-            Formula &amp; Calculation Explanation
-          </h2>
-          <p className="mt-1 text-xs font-medium text-[#737373] dark:text-[#A1A1AA]">
-            {tool.formulaTitle}
-          </p>
-          <div className="mt-4 rounded-xl bg-[#FAF8F2] dark:bg-[#111116] border border-[#EFECE5] dark:border-[#252530] px-4 py-3 font-mono text-xs sm:text-sm font-semibold text-[#4F46E5] dark:text-[#C4B5FD] overflow-x-auto">
-            {tool.formulaExpression}
-          </div>
-          <p className="mt-4 text-sm leading-relaxed text-[#525252] dark:text-[#A1A1AA]">
-            {tool.formulaExplanation}
-          </p>
-        </div>
-
-        <div className="lg:col-span-5 rounded-2xl border border-[#E7E5E0] dark:border-[#27272F] bg-white dark:bg-[#18181D] p-6 flex flex-col justify-between">
-          <div>
-            <h2 className="text-lg sm:text-xl font-bold text-[#171717] dark:text-[#F5F5F7]">
-              Practical Example
+      {/* Documentation & Optional Wide-Desktop 160x300 Sidebar (only shown >= 1280px, well away from music controls) */}
+      <div className="mt-14 pt-10 border-t border-[#EFECE5] dark:border-[#22222B] xl:flex xl:items-start xl:gap-8">
+        <div className="min-w-0 flex-1">
+          {/* 8. How to Use Section */}
+          <section>
+            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#171717] dark:text-[#F5F5F7] mb-5">
+              How to Use the {tool.name}
             </h2>
-            <p className="mt-2.5 text-sm leading-relaxed text-[#525252] dark:text-[#A1A1AA]">
-              {tool.practicalExample.scenario}
-            </p>
-            <ul className="mt-4 space-y-1.5 text-xs font-mono text-[#404040] dark:text-[#D4D4D8]">
-              {tool.practicalExample.inputs.map((inp) => (
-                <li key={inp} className="bg-[#FAF8F2] dark:bg-[#111116] rounded-lg px-3 py-2 border border-[#EFECE5] dark:border-[#252530]">
-                  {inp}
+            <ol className="space-y-3.5">
+              {tool.howToUse.map((step, index) => (
+                <li
+                  key={step}
+                  className="flex items-start gap-3.5 rounded-2xl border border-[#EFECE5] dark:border-[#24242E] bg-white dark:bg-[#18181D] px-5 py-4"
+                >
+                  <span className="font-mono text-sm font-bold text-[#7C3AED] dark:text-[#A78BFA] shrink-0 pt-0.5">
+                    0{index + 1}
+                  </span>
+                  <span className="text-sm sm:text-base leading-relaxed text-[#404040] dark:text-[#D4D4D8]">
+                    {step}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          {/* 9. Formula and Calculation Explanation & 10. Practical Example */}
+          <section className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div className="lg:col-span-7 rounded-2xl border border-[#E7E5E0] dark:border-[#27272F] bg-white dark:bg-[#18181D] p-6">
+              <h2 className="text-lg sm:text-xl font-bold text-[#171717] dark:text-[#F5F5F7]">
+                Formula &amp; Calculation Explanation
+              </h2>
+              <p className="mt-1 text-xs font-medium text-[#737373] dark:text-[#A1A1AA]">
+                {tool.formulaTitle}
+              </p>
+              <div className="mt-4 rounded-xl bg-[#FAF8F2] dark:bg-[#111116] border border-[#EFECE5] dark:border-[#252530] px-4 py-3 font-mono text-xs sm:text-sm font-semibold text-[#4F46E5] dark:text-[#C4B5FD] overflow-x-auto">
+                {tool.formulaExpression}
+              </div>
+              <p className="mt-4 text-sm leading-relaxed text-[#525252] dark:text-[#A1A1AA]">
+                {tool.formulaExplanation}
+              </p>
+            </div>
+
+            <div className="lg:col-span-5 rounded-2xl border border-[#E7E5E0] dark:border-[#27272F] bg-white dark:bg-[#18181D] p-6 flex flex-col justify-between">
+              <div>
+                <h2 className="text-lg sm:text-xl font-bold text-[#171717] dark:text-[#F5F5F7]">
+                  Practical Example
+                </h2>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#525252] dark:text-[#A1A1AA]">
+                  {tool.practicalExample.scenario}
+                </p>
+                <ul className="mt-4 space-y-1.5 text-xs font-mono text-[#404040] dark:text-[#D4D4D8]">
+                  {tool.practicalExample.inputs.map((inp) => (
+                    <li key={inp} className="bg-[#FAF8F2] dark:bg-[#111116] rounded-lg px-3 py-2 border border-[#EFECE5] dark:border-[#252530]">
+                      {inp}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="mt-4 pt-4 border-t border-[#F2EFE8] dark:border-[#24242E]">
+                <p className="text-xs font-semibold text-[#7C3AED] dark:text-[#A78BFA] mb-1">Result</p>
+                <p className="text-sm leading-relaxed text-[#171717] dark:text-[#F5F5F7]">
+                  {tool.practicalExample.outcome}
+                </p>
+              </div>
+            </div>
+          </section>
+
+          {/* 11. Key Features */}
+          <section className="mt-12 rounded-2xl border border-[#E7E5E0] dark:border-[#27272F] bg-white dark:bg-[#18181D] p-6 sm:p-7">
+            <h2 className="text-lg sm:text-xl font-bold text-[#171717] dark:text-[#F5F5F7] mb-4">
+              Key Features
+            </h2>
+            <ul className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              {tool.keyFeatures.map((feat) => (
+                <li key={feat} className="flex items-start gap-2.5 text-sm text-[#404040] dark:text-[#D4D4D8]">
+                  <Check className="w-4 h-4 text-[#7C3AED] dark:text-[#A78BFA] shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>{feat}</span>
                 </li>
               ))}
             </ul>
-          </div>
-          <div className="mt-4 pt-4 border-t border-[#F2EFE8] dark:border-[#24242E]">
-            <p className="text-xs font-semibold text-[#7C3AED] dark:text-[#A78BFA] mb-1">Result</p>
-            <p className="text-sm leading-relaxed text-[#171717] dark:text-[#F5F5F7]">
-              {tool.practicalExample.outcome}
-            </p>
-          </div>
+          </section>
         </div>
-      </section>
 
-      {/* 11. Key Features */}
-      <section className="mt-12 rounded-2xl border border-[#E7E5E0] dark:border-[#27272F] bg-white dark:bg-[#18181D] p-6 sm:p-7">
-        <h2 className="text-lg sm:text-xl font-bold text-[#171717] dark:text-[#F5F5F7] mb-4">
-          Key Features
-        </h2>
-        <ul className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-          {tool.keyFeatures.map((feat) => (
-            <li key={feat} className="flex items-start gap-2.5 text-sm text-[#404040] dark:text-[#D4D4D8]">
-              <Check className="w-4 h-4 text-[#7C3AED] dark:text-[#A78BFA] shrink-0 mt-0.5" aria-hidden="true" />
-              <span>{feat}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
+        {/* Optional Desktop Sidebar 160x300 (strictly >= 1280px, hidden on mobile/tablet) */}
+        <AdSlot placement="tool-sidebar-right" className="hidden xl:flex xl:mt-11" />
+      </div>
 
       {/* Designated Adsterra Placement #4: Before Related Tools */}
       <AdSlot placement="tool-before-related" />

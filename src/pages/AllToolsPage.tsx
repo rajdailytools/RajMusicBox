@@ -4,6 +4,7 @@ import { ChevronRight } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
 import { SearchBar } from '../components/SearchBar';
 import { ToolCard } from '../components/ToolCard';
+import { AdSlot } from '../components/AdSlot';
 import { CATEGORIES, CategorySlug } from '../data/categories';
 import { getToolBySlug, searchTools, TOOLS, ToolDefinition } from '../data/tools';
 import { useRecentTools } from '../hooks/useRecentTools';
@@ -140,6 +141,9 @@ export function AllToolsPage() {
           </button>
         </div>
       )}
+
+      {/* Adsterra Native Banner below tool listings */}
+      <AdSlot placement="tools-below-list" />
 
       {/* Recently Used Tools */}
       {recentTools.length > 0 && (
