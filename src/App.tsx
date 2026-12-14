@@ -4,6 +4,7 @@ import { ArrowLeft } from 'lucide-react';
 import { ThemeProvider } from './context/ThemeContext';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
+import { MonetagScripts } from './components/MonetagScripts';
 import { HomePage } from './pages/HomePage';
 import { AllToolsPage } from './pages/AllToolsPage';
 import { CategoriesPage } from './pages/CategoriesPage';
@@ -60,6 +61,7 @@ export default function App() {
     <ThemeProvider>
       <BrowserRouter>
         <ScrollToTop />
+        <MonetagScripts />
         <div className="min-h-screen flex flex-col bg-[#FFFDF7] text-[#171717] dark:bg-[#0F0F12] dark:text-[#F5F5F7] transition-colors duration-200">
           <Header />
           <main className="flex-1">
