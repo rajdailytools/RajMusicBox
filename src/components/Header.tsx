@@ -40,9 +40,8 @@ export function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 w-full h-16 border-b border-[#E7E5E0]/90 dark:border-[#24242E] bg-[#FFFDF7]/92 dark:bg-[#0F0F12]/92 backdrop-blur-md">
+      <header className="sticky top-0 z-50 w-full h-16 border-b border-[#E6DEFA]/90 dark:border-[#261C40] bg-[#F8F5FF]/92 dark:bg-[#100B1D]/92 backdrop-blur-md">
         <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 lg:gap-8">
-          {/* Zone 1: Brand Wordmark */}
           <Link
             to="/"
             aria-label="RajMusicBox Home"
@@ -51,7 +50,6 @@ export function Header() {
             <BrandLogo size="md" />
           </Link>
 
-          {/* Zone 2: Primary Navigation Links */}
           <nav
             aria-label="Main navigation"
             className="hidden md:flex items-center gap-6 lg:gap-7 text-sm font-medium"
@@ -64,8 +62,8 @@ export function Header() {
                 className={({ isActive }) =>
                   `relative py-1 whitespace-nowrap shrink-0 transition-colors ${
                     isActive
-                      ? 'text-[#7C3AED] dark:text-[#A78BFA] font-semibold after:absolute after:left-0 after:right-0 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-[#7C3AED] dark:after:bg-[#A78BFA]'
-                      : 'text-[#525252] dark:text-[#A1A1AA] hover:text-[#171717] dark:hover:text-[#F5F5F7]'
+                      ? 'text-[#7C3AED] dark:text-[#A855F7] font-semibold after:absolute after:left-0 after:right-0 after:-bottom-1 after:h-0.5 after:rounded-full after:bg-[#7C3AED] dark:after:bg-[#06B6D4]'
+                      : 'text-[#4C1D95]/80 dark:text-[#C5B8E0] hover:text-[#24133D] dark:hover:text-white'
                   }`
                 }
               >
@@ -74,17 +72,16 @@ export function Header() {
             ))}
           </nav>
 
-          {/* Zone 3: Functional Controls (Search, Theme Toggle, Mobile Menu) */}
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Search music tools"
-              className="inline-flex items-center gap-2 h-10 px-3 sm:px-3.5 rounded-xl border border-[#E7E5E0] dark:border-[#27272F] bg-white dark:bg-[#18181D] text-sm text-[#525252] dark:text-[#A1A1AA] hover:border-[#7C3AED]/60 hover:text-[#171717] dark:hover:border-[#A78BFA]/60 dark:hover:text-white transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 h-10 px-3 sm:px-3.5 rounded-xl border border-[#DDD2FA] dark:border-[#342657] bg-white dark:bg-[#1A132D] text-sm text-[#5B4B75] dark:text-[#C5B8E0] hover:border-[#7C3AED] hover:text-[#24133D] dark:hover:border-[#A855F7] dark:hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Search className="w-4 h-4 shrink-0" />
               <span className="hidden lg:inline">Search tools</span>
-              <kbd className="hidden xl:inline-block font-mono text-[11px] text-[#737373] dark:text-[#71717A] ml-1">
+              <kbd className="hidden xl:inline-block font-mono text-[11px] text-[#7A6A94] dark:text-[#8E7FB0] ml-1">
                 ⌘K
               </kbd>
             </button>
@@ -94,7 +91,7 @@ export function Header() {
               onClick={toggleTheme}
               aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
               title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="w-10 h-10 rounded-xl border border-[#E7E5E0] dark:border-[#27272F] bg-white dark:bg-[#18181D] text-[#525252] dark:text-[#D4D4D8] hover:border-[#7C3AED]/60 hover:text-[#7C3AED] dark:hover:border-[#A78BFA]/60 dark:hover:text-[#A78BFA] flex items-center justify-center transition-colors shrink-0"
+              className="w-10 h-10 rounded-xl border border-[#DDD2FA] dark:border-[#342657] bg-white dark:bg-[#1A132D] text-[#4C1D95] dark:text-[#E5DCF8] hover:border-[#7C3AED] hover:text-[#7C3AED] dark:hover:border-[#06B6D4] dark:hover:text-[#06B6D4] flex items-center justify-center transition-colors shrink-0 cursor-pointer"
             >
               {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
@@ -104,7 +101,7 @@ export function Header() {
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileMenuOpen}
-              className="md:hidden w-10 h-10 rounded-xl border border-[#E7E5E0] dark:border-[#27272F] bg-white dark:bg-[#18181D] text-[#171717] dark:text-[#F5F5F7] flex items-center justify-center transition-colors shrink-0"
+              className="md:hidden w-10 h-10 rounded-xl border border-[#DDD2FA] dark:border-[#342657] bg-white dark:bg-[#1A132D] text-[#24133D] dark:text-[#F5F2FF] flex items-center justify-center transition-colors shrink-0 cursor-pointer"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -112,9 +109,8 @@ export function Header() {
         </div>
       </header>
 
-      {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden fixed inset-x-0 top-16 bottom-0 z-40 bg-[#FFFDF7] dark:bg-[#0F0F12] border-t border-[#E7E5E0] dark:border-[#24242E] overflow-y-auto">
+        <div className="md:hidden fixed inset-x-0 top-16 bottom-0 z-40 bg-[#F8F5FF] dark:bg-[#100B1D] border-t border-[#E6DEFA] dark:border-[#261C40] overflow-y-auto">
           <nav aria-label="Mobile navigation" className="px-5 py-6 flex flex-col gap-2">
             {NAV_ITEMS.map((item) => (
               <NavLink
@@ -124,8 +120,8 @@ export function Header() {
                 className={({ isActive }) =>
                   `px-4 py-3.5 rounded-xl text-base font-semibold transition-colors ${
                     isActive
-                      ? 'bg-[#7C3AED]/10 text-[#7C3AED] dark:bg-[#7C3AED]/20 dark:text-[#A78BFA]'
-                      : 'text-[#171717] dark:text-[#F5F5F7] hover:bg-[#F5F2EB] dark:hover:bg-[#18181D]'
+                      ? 'bg-[#7C3AED]/12 text-[#7C3AED] dark:bg-[#A855F7]/20 dark:text-[#E5DCF8]'
+                      : 'text-[#24133D] dark:text-[#F5F2FF] hover:bg-[#EDE6FC] dark:hover:bg-[#1A132D]'
                   }`
                 }
               >
@@ -133,8 +129,8 @@ export function Header() {
               </NavLink>
             ))}
 
-            <div className="mt-4 pt-5 border-t border-[#E7E5E0] dark:border-[#24242E]">
-              <p className="px-4 text-xs font-semibold text-[#737373] dark:text-[#A1A1AA] mb-3">
+            <div className="mt-4 pt-5 border-t border-[#E6DEFA] dark:border-[#261C40]">
+              <p className="px-4 text-xs font-semibold text-[#5B4B75] dark:text-[#B9ADD2] mb-3">
                 Quick Tool Search
               </p>
               <SearchBar
@@ -147,27 +143,26 @@ export function Header() {
         </div>
       )}
 
-      {/* Command Search Modal */}
       {searchOpen && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label="Search RajMusicBox tools"
-          className="fixed inset-0 z-50 flex items-start justify-center pt-20 sm:pt-28 px-4 bg-black/45 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-start justify-center pt-20 sm:pt-28 px-4 bg-[#100B1D]/60 backdrop-blur-xs"
           onClick={() => setSearchOpen(false)}
         >
           <div
-            className="w-full max-w-xl rounded-2xl border border-[#E7E5E0] dark:border-[#2C2C36] bg-[#FFFDF7] dark:bg-[#14141A] p-4 shadow-2xl"
+            className="w-full max-w-xl rounded-2xl border border-[#DDD2FA] dark:border-[#342657] bg-[#F8F5FF] dark:bg-[#160F29] p-4 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between mb-3 px-1">
-              <span className="text-sm font-semibold text-[#171717] dark:text-[#F5F5F7]">
-                Find a music tool
+              <span className="text-sm font-semibold text-[#24133D] dark:text-[#F5F2FF]">
+                Find a music or audio tool
               </span>
               <button
                 type="button"
                 onClick={() => setSearchOpen(false)}
-                className="text-xs font-mono text-[#737373] hover:text-[#171717] dark:text-[#A1A1AA] dark:hover:text-white px-2 py-1 rounded-md border border-[#E7E5E0] dark:border-[#2C2C36]"
+                className="text-xs font-mono text-[#5B4B75] hover:text-[#24133D] dark:text-[#B9ADD2] dark:hover:text-white px-2 py-1 rounded-md border border-[#DDD2FA] dark:border-[#342657] cursor-pointer"
               >
                 ESC
               </button>

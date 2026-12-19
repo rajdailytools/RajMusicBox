@@ -39,32 +39,32 @@ function PolicyPageShell({
         ]}
       />
 
-      <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-[#737373] dark:text-[#A1A1AA] mb-6">
-        <Link to="/" className="hover:text-[#7C3AED] dark:hover:text-[#A78BFA]">
+      <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-[#6B5A86] dark:text-[#A99AC6] mb-6">
+        <Link to="/" className="hover:text-[#7C3AED] dark:hover:text-[#C084FC]">
           Home
         </Link>
         <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-        <span className="font-medium text-[#171717] dark:text-[#F5F5F7]">{title}</span>
+        <span className="font-medium text-[#24133D] dark:text-[#F5F2FF]">{title}</span>
       </nav>
 
       <header className="mb-10">
-        <p className="text-xs font-mono text-[#737373] dark:text-[#A1A1AA]">{updatedLabel}</p>
-        <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#171717] dark:text-[#F5F5F7]">
+        <p className="text-xs font-mono text-[#6B5A86] dark:text-[#A99AC6]">{updatedLabel}</p>
+        <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#24133D] dark:text-[#F5F2FF]">
           {title}
         </h1>
-        <p className="mt-3 text-base leading-relaxed text-[#525252] dark:text-[#A1A1AA]">
+        <p className="mt-3 text-base leading-relaxed text-[#52406E] dark:text-[#B9ADD2]">
           {intro}
         </p>
       </header>
 
-      <div className="rounded-2xl border border-[#E7E5E0] dark:border-[#27272F] bg-white dark:bg-[#18181D] p-6 sm:p-8 space-y-8">
+      <div className="rounded-2xl border border-[#DDD2FA] dark:border-[#342657] bg-white dark:bg-[#1A132D] p-6 sm:p-8 space-y-8">
         {sections.map((section) => (
           <section key={section.heading} className="space-y-3">
-            <h2 className="text-lg sm:text-xl font-bold text-[#171717] dark:text-[#F5F5F7]">
+            <h2 className="text-lg sm:text-xl font-bold text-[#24133D] dark:text-[#F5F2FF]">
               {section.heading}
             </h2>
             {section.paragraphs.map((p, idx) => (
-              <p key={idx} className="text-sm sm:text-base leading-relaxed text-[#525252] dark:text-[#A1A1AA]">
+              <p key={idx} className="text-sm sm:text-base leading-relaxed text-[#52406E] dark:text-[#B9ADD2]">
                 {p}
               </p>
             ))}
@@ -86,10 +86,11 @@ export function PrivacyPolicyPage() {
       intro="RajMusicBox (rajmusicbox.online) values your privacy. Most tools on this website perform all calculations and audio synthesis directly inside your browser without requiring user accounts."
       sections={[
         {
-          heading: '1. Local Browser Processing & Storage',
+          heading: '1. Local Browser Processing, Audio Files & Storage',
           paragraphs: [
-            'All calculators—including the BPM Counter, Metronome, Song Duration Calculator, Music Key Calculator, Frequency to Note Converter, Musical Interval Calculator, Tempo Converter, Note Duration Calculator, and Audio Sample Rate Calculator—run locally in your web browser.',
-            'Certain features use your browser’s localStorage to preserve convenience settings directly on your device: your Light/Dark theme selection, your recently visited tools list, and your Music Practice Time Tracker session history and practice goals. This data stays on your device and can be cleared at any time through the tool controls or your browser settings.',
+            'All 36 primary tools on RajMusicBox—including audio editing, format conversion, BPM/key analysis, waveform and spectrum visualization, chord tools, sound generators, and studio calculators—execute locally inside your browser using JavaScript and the Web Audio API. Audio files you select for editing or analysis are not uploaded to RajMusicBox servers.',
+            'Recording and live diagnostic tools (Online Voice Recorder, Microphone Test, Audio Noise Level Analyzer) request microphone permission only after you click Start. Audio captured stays inside your browser session unless you choose to download it.',
+            'Certain convenience features use browser localStorage on your device: Light/Dark theme selection, optional manual country preference, recently visited tools, and Practice Time Tracker history. You can clear this data at any time through tool controls or browser settings.',
           ],
         },
         {
@@ -146,7 +147,7 @@ export function TermsPage() {
         {
           heading: '3. Intellectual Property',
           paragraphs: [
-            'The RajMusicBox brand name, original SVG logo, interface design, source code, and original written guides belong to RajMusicBox. Standard mathematical formulas, musical scales, and acoustic constants are public domain musical knowledge.',
+            'RajMusicBox (part of RajToolBox Network, founded and owned by Raj Singh Sengar), its original SVG logo, interface design, source code, and original written guides belong to RajMusicBox. Standard mathematical formulas, musical scales, and acoustic constants are public domain musical knowledge.',
           ],
         },
         {
@@ -189,9 +190,9 @@ export function DisclaimerPage() {
           ],
         },
         {
-          heading: '3. Manual Music Theory Tools',
+          heading: '3. Signal Analysis Estimates & Manual Theory Tools',
           paragraphs: [
-            'Our Music Key Calculator is a manual theory reference tool based on user-selected tonic notes and scale modes. It does not perform automated audio-file key detection.',
+            'Our BPM Finder and Key Finder perform genuine client-side audio signal analysis (onset autocorrelation and chromagram correlation). Complex mixes, live rubato, or percussive tracks can produce half/double-time or relative-key estimates—always verify critical sessions by ear or with our manual Tap Tempo BPM Counter and Music Key Calculator.',
           ],
         },
         {

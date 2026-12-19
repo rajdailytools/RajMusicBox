@@ -16,9 +16,23 @@ const MODE_OPTIONS: { id: ScaleMode; label: string }[] = [
   { id: 'melodic-minor', label: 'Melodic Minor' },
 ];
 
+const EXTRA_SCALES: { id: string; label: string; intervals: number[]; formula: string }[] = [
+  { id: 'major-pentatonic', label: 'Major Pentatonic', intervals: [0, 2, 4, 7, 9], formula: '1 – 2 – 3 – 5 – 6' },
+  { id: 'minor-pentatonic', label: 'Minor Pentatonic', intervals: [0, 3, 5, 7, 10], formula: '1 – ♭3 – 4 – 5 – ♭7' },
+  { id: 'blues', label: 'Blues Scale', intervals: [0, 3, 5, 6, 7, 10], formula: '1 – ♭3 – 4 – ♭5 – 5 – ♭7' },
+  { id: 'dorian', label: 'Dorian Mode', intervals: [0, 2, 3, 5, 7, 9, 10], formula: '1 – 2 – ♭3 – 4 – 5 – 6 – ♭7' },
+  { id: 'phrygian', label: 'Phrygian Mode', intervals: [0, 1, 3, 5, 7, 8, 10], formula: '1 – ♭2 – ♭3 – 4 – 5 – ♭6 – ♭7' },
+  { id: 'lydian', label: 'Lydian Mode', intervals: [0, 2, 4, 6, 7, 9, 11], formula: '1 – 2 – 3 – ♯4 – 5 – 6 – 7' },
+  { id: 'mixolydian', label: 'Mixolydian Mode', intervals: [0, 2, 4, 5, 7, 9, 10], formula: '1 – 2 – 3 – 4 – 5 – 6 – ♭7' },
+  { id: 'locrian', label: 'Locrian Mode', intervals: [0, 1, 3, 5, 6, 8, 10], formula: '1 – ♭2 – ♭3 – 4 – ♭5 – ♭6 – ♭7' },
+];
+const NOTE_NAMES_SHARP = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
+const NOTE_NAMES_FLAT = ['C', 'D♭', 'D', 'E♭', 'E', 'F', 'G♭', 'G', 'A♭', 'A', 'B♭', 'B'];
+
 export function MusicKeyTool() {
   const [rootId, setRootId] = useState<string>('C');
   const [mode, setMode] = useState<ScaleMode>('major');
+  const [extraScaleId, setExtraScaleId] = useState<string>('minor-pentatonic');
 
   const result = calculateMusicKey(rootId, mode);
   const modeLabel = MODE_OPTIONS.find((m) => m.id === mode)?.label ?? 'Major';
@@ -230,10 +244,75 @@ export function MusicKeyTool() {
             <CopyButton text={copySummary} />
           </div>
           <p className="text-xs text-[#737373] dark:text-[#8E8E9A]">
-            Manual music theory calculator — does not analyze uploaded audio files.
+            Manual music theory calculator — use <a href="/tools/key-finder/" className="underline text-[#7C3AED] dark:text-[#A78BFA]">Key Finder</a> to analyze audio files.
           </p>
         </div>
       </div>
+
+      {/* Pentatonic, Blues & Greek Modes Explorer */}
+      {(() => {
+        const pitch = PITCH_OPTIONS.find((p) => p.id === rootId) ?? PITCH_OPTIONS[0];
+        const extra = EXTRA_SCALES.find((s) => s.id === extraScaleId) ?? EXTRA_SCALES[0];
+        const palette = pitch.preferFlats ? NOTE_NAMES_FLAT : NOTE_NAMES_SHARP;
+        const notes = extra.intervals.map((i) => palette[(pitch.semitone + i) % 12]);
+        const playExtra = () => {
+          const freqs = extra.intervals.map((i) => midiToFrequency(60 + pitch.semitone + i));
+          freqs.push(midiToFrequency(72 + pitch.semitone));
+          playTonePreview(freqs, 0.35);
+        };
+        return (
+          <div className="rounded-2xl border border-[#EFECE5] dark:border-[#262632] bg-white dark:bg-[#15151B] p-6 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 className="text-base font-bold text-[#171717] dark:text-[#F5F5F7]">
+                  Pentatonic, Blues &amp; Greek Modes
+                </h3>
+                <p className="text-xs text-[#737373] dark:text-[#A1A1AA]">
+                  Explore {pitch.label} {extra.label} — Interval formula: <span className="font-mono">{extra.formula}</span>
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={playExtra}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#7C3AED]/40 text-xs font-semibold text-[#7C3AED] dark:text-[#A78BFA] hover:bg-[#7C3AED]/10 cursor-pointer"
+              >
+                <Volume2 className="w-3.5 h-3.5" />
+                <span>Play Mode</span>
+              </button>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {EXTRA_SCALES.map((s) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => setExtraScaleId(s.id)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer ${
+                    extraScaleId === s.id
+                      ? 'bg-[#7C3AED] border-[#7C3AED] text-white'
+                      : 'border-[#E2DFD7] dark:border-[#2C2C36] text-[#171717] dark:text-[#F5F5F7]'
+                  }`}
+                >
+                  {s.label}
+                </button>
+              ))}
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {notes.map((n, i) => (
+                <div
+                  key={`${n}-${i}`}
+                  className={`min-w-[3.2rem] px-3 py-2.5 rounded-xl border text-center font-mono font-bold text-sm ${
+                    i === 0
+                      ? 'bg-[#7C3AED] border-[#7C3AED] text-white'
+                      : 'bg-[#FAF8F2] dark:bg-[#121217] border-[#E7E5E0] dark:border-[#2A2A36] text-[#171717] dark:text-[#F5F5F7]'
+                  }`}
+                >
+                  {n}
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      })()}
     </div>
   );
 }

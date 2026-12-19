@@ -1,47 +1,180 @@
 import React, { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ChevronRight } from 'lucide-react';
+import {
+  ChevronDown,
+  ChevronRight,
+  ChevronUp,
+  Filter,
+  RotateCcw,
+  Sparkles,
+  Star,
+  X,
+} from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
 import { SearchBar } from '../components/SearchBar';
 import { ToolCard } from '../components/ToolCard';
 import { AdSlot } from '../components/AdSlot';
 import { CATEGORIES, CategorySlug } from '../data/categories';
-import { getToolBySlug, searchTools, TOOLS, ToolDefinition } from '../data/tools';
+import { COUNTRIES, CountryCode, isValidCountryCode } from '../data/countries';
+import {
+  CATALOG_TOOLS,
+  getToolBySlug,
+  searchTools,
+  ToolDefinition,
+  ToolType,
+} from '../data/tools';
 import { useRecentTools } from '../hooks/useRecentTools';
+
+const TOOL_TYPE_OPTIONS: { value: ToolType; label: string }[] = [
+  { value: 'audio-editing', label: 'Audio Editing & Conversion' },
+  { value: 'music-analysis', label: 'Music Analysis' },
+  { value: 'music-theory', label: 'Music Creation & Theory' },
+  { value: 'recording', label: 'Recording & Sound' },
+  { value: 'productivity', label: 'Music Productivity' },
+];
+
+type SortOption = 'relevance' | 'alphabetical' | 'recent';
+
+const SORT_OPTIONS: { value: SortOption; label: string }[] = [
+  { value: 'relevance', label: 'Relevance' },
+  { value: 'alphabetical', label: 'Alphabetical (A–Z)' },
+  { value: 'recent', label: 'Recently Added' },
+];
 
 export function AllToolsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const initialQ = searchParams.get('q') ?? '';
-  const [query, setQuery] = useState(initialQ);
-  const [selectedCategory, setSelectedCategory] = useState<CategorySlug | 'all'>('all');
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const { recentSlugs } = useRecentTools();
 
+  const query = searchParams.get('q') ?? '';
+  const rawCountry = searchParams.get('country') ?? 'all';
+  const selectedCountry: CountryCode | 'all' = isValidCountryCode(rawCountry) ? rawCountry : 'all';
+  const rawCategory = searchParams.get('category') ?? 'all';
+  const selectedCategory: CategorySlug | 'all' = CATEGORIES.some((c) => c.slug === rawCategory)
+    ? (rawCategory as CategorySlug)
+    : 'all';
+  const rawType = searchParams.get('type') ?? 'all';
+  const selectedType: ToolType | 'all' = TOOL_TYPE_OPTIONS.some((t) => t.value === rawType)
+    ? (rawType as ToolType)
+    : 'all';
+  const popularOnly = searchParams.get('popular') === '1';
+  const recentOnly = searchParams.get('recent') === '1';
+  const rawSort = searchParams.get('sort') ?? 'relevance';
+  const sortBy: SortOption = SORT_OPTIONS.some((s) => s.value === rawSort)
+    ? (rawSort as SortOption)
+    : 'relevance';
+
+  const updateParams = (updates: Record<string, string | null>) => {
+    const next = new URLSearchParams(searchParams);
+    Object.entries(updates).forEach(([key, value]) => {
+      if (value === null || value === '' || value === 'all' || value === '0') {
+        next.delete(key);
+      } else {
+        next.set(key, value);
+      }
+    });
+    if (next.get('sort') === 'relevance') {
+      next.delete('sort');
+    }
+    setSearchParams(next, { replace: true });
+  };
+
+  const clearAllFilters = () => {
+    setSearchParams({}, { replace: true });
+  };
+
   const filteredTools = useMemo(() => {
-    const bySearch = searchTools(query);
-    if (selectedCategory === 'all') return bySearch;
-    return bySearch.filter(
-      (t) => t.category === selectedCategory || t.secondaryCategories.includes(selectedCategory)
-    );
-  }, [query, selectedCategory]);
+    let pool = searchTools(query, CATALOG_TOOLS);
+
+    if (selectedCountry !== 'all') {
+      pool = pool.filter((t) => t.countries.includes(selectedCountry));
+    }
+    if (selectedCategory !== 'all') {
+      pool = pool.filter(
+        (t) => t.category === selectedCategory || t.secondaryCategories.includes(selectedCategory)
+      );
+    }
+    if (selectedType !== 'all') {
+      pool = pool.filter((t) => t.toolType === selectedType);
+    }
+    if (popularOnly) {
+      pool = pool.filter((t) => t.popular);
+    }
+    if (recentOnly) {
+      pool = pool.filter((t) => t.recentlyAdded);
+    }
+
+    const sorted = [...pool];
+    if (sortBy === 'alphabetical') {
+      sorted.sort((a, b) => a.name.localeCompare(b.name));
+    } else if (sortBy === 'recent') {
+      sorted.sort((a, b) => {
+        if (a.recentlyAdded !== b.recentlyAdded) return a.recentlyAdded ? -1 : 1;
+        return a.name.localeCompare(b.name);
+      });
+    }
+    return sorted;
+  }, [query, selectedCountry, selectedCategory, selectedType, popularOnly, recentOnly, sortBy]);
+
+  const activeChips = useMemo(() => {
+    const chips: { key: string; label: string; onRemove: () => void }[] = [];
+    if (query.trim()) {
+      chips.push({
+        key: 'q',
+        label: `Search: "${query.trim()}"`,
+        onRemove: () => updateParams({ q: null }),
+      });
+    }
+    if (selectedCountry !== 'all') {
+      const c = COUNTRIES.find((item) => item.code === selectedCountry);
+      chips.push({
+        key: 'country',
+        label: `Country: ${c ? `${c.flag} ${c.name}` : selectedCountry}`,
+        onRemove: () => updateParams({ country: null }),
+      });
+    }
+    if (selectedCategory !== 'all') {
+      const cat = CATEGORIES.find((item) => item.slug === selectedCategory);
+      chips.push({
+        key: 'category',
+        label: `Category: ${cat?.name ?? selectedCategory}`,
+        onRemove: () => updateParams({ category: null }),
+      });
+    }
+    if (selectedType !== 'all') {
+      const tp = TOOL_TYPE_OPTIONS.find((item) => item.value === selectedType);
+      chips.push({
+        key: 'type',
+        label: `Type: ${tp?.label ?? selectedType}`,
+        onRemove: () => updateParams({ type: null }),
+      });
+    }
+    if (popularOnly) {
+      chips.push({
+        key: 'popular',
+        label: 'Popular Only',
+        onRemove: () => updateParams({ popular: null }),
+      });
+    }
+    if (recentOnly) {
+      chips.push({
+        key: 'recent',
+        label: 'Recently Added',
+        onRemove: () => updateParams({ recent: null }),
+      });
+    }
+    return chips;
+  }, [query, selectedCountry, selectedCategory, selectedType, popularOnly, recentOnly]);
 
   const recentTools = recentSlugs
     .map((s) => getToolBySlug(s))
     .filter((t): t is ToolDefinition => Boolean(t));
 
-  const handleQueryChange = (val: string) => {
-    setQuery(val);
-    if (val.trim()) {
-      setSearchParams({ q: val }, { replace: true });
-    } else {
-      setSearchParams({}, { replace: true });
-    }
-  };
-
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
       <SeoHead
-        title="All Music Tools & Audio Calculators — RajMusicBox"
-        description="Browse all 10 free online music calculators, BPM counter, Web Audio metronome, key finder, frequency converter, and studio utilities on RajMusicBox."
+        title="All 36 Music & Audio Tools — RajMusicBox"
+        description="Browse and filter all 36 free browser-based music & audio tools: audio editor, converter, BPM & key finder, chord tools, voice recorder, and studio calculators."
         path="/tools"
         breadcrumbs={[
           { name: 'Home', path: '/' },
@@ -50,50 +183,204 @@ export function AllToolsPage() {
       />
 
       {/* Breadcrumb */}
-      <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-[#737373] dark:text-[#A1A1AA] mb-6">
-        <Link to="/" className="hover:text-[#7C3AED] dark:hover:text-[#A78BFA] transition-colors">
+      <nav
+        aria-label="Breadcrumb"
+        className="flex items-center gap-1.5 text-xs text-[#6B5A86] dark:text-[#A99AC6] mb-6"
+      >
+        <Link to="/" className="hover:text-[#7C3AED] dark:hover:text-[#C084FC] transition-colors">
           Home
         </Link>
         <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-        <span className="font-medium text-[#171717] dark:text-[#F5F5F7]">All Tools</span>
+        <span className="font-medium text-[#24133D] dark:text-[#F5F2FF]">All Tools</span>
       </nav>
 
       <div className="max-w-3xl mb-8">
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#171717] dark:text-[#F5F5F7]">
-          All Music Tools
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#24133D] dark:text-[#F5F2FF]">
+          All Music &amp; Audio Tools
         </h1>
-        <p className="mt-3 text-base text-[#525252] dark:text-[#A1A1AA] leading-relaxed">
-          Explore every calculator, rhythm instrument, and audio engineering utility on RajMusicBox. Filter by workflow category or search instantly by keyword.
+        <p className="mt-3 text-base text-[#52406E] dark:text-[#B9ADD2] leading-relaxed">
+          Combine search, country, category, tool type, popularity, and sorting to find the exact
+          browser-local utility for your session.
         </p>
       </div>
 
-      {/* Search & Category Filter Controls */}
-      <div className="space-y-4 mb-10">
+      {/* Search & Combined Filter Panel */}
+      <div className="space-y-4 mb-8">
         <SearchBar
           initialQuery={query}
-          onQueryChange={handleQueryChange}
+          onQueryChange={(val) => updateParams({ q: val.trim() ? val : null })}
           showSuggestions={false}
           size="lg"
-          placeholder="Filter tools by name, category, or unit (e.g., BPM, Hz, key, WAV, timer)..."
+          placeholder="Search tools by name, keyword, format (WAV/MP3), or task (BPM, chord, cut, record)..."
         />
 
+        {/* Mobile Filter Toggle */}
+        <div className="flex items-center justify-between gap-3 md:hidden">
+          <button
+            type="button"
+            onClick={() => setMobileFiltersOpen((prev) => !prev)}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#DDD2FA] dark:border-[#342657] bg-white dark:bg-[#1A132D] text-sm font-semibold text-[#24133D] dark:text-[#F5F2FF]"
+          >
+            <Filter className="w-4 h-4 text-[#7C3AED]" aria-hidden="true" />
+            <span>Filters{activeChips.length > 0 ? ` (${activeChips.length})` : ''}</span>
+            {mobileFiltersOpen ? (
+              <ChevronUp className="w-4 h-4" aria-hidden="true" />
+            ) : (
+              <ChevronDown className="w-4 h-4" aria-hidden="true" />
+            )}
+          </button>
+
+          <span className="text-xs font-mono text-[#6B5A86] dark:text-[#A99AC6]">
+            {filteredTools.length} / {CATALOG_TOOLS.length}
+          </span>
+        </div>
+
+        {/* Combined Filter Controls */}
+        <div
+          className={`${
+            mobileFiltersOpen ? 'block' : 'hidden'
+          } md:block rounded-2xl border border-[#DDD2FA] dark:border-[#342657] bg-white dark:bg-[#1A132D] p-4 sm:p-5 space-y-4`}
+        >
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            {/* Country */}
+            <label className="block space-y-1.5">
+              <span className="text-xs font-semibold text-[#52406E] dark:text-[#C4B8DE]">
+                Country / Region
+              </span>
+              <select
+                value={selectedCountry}
+                onChange={(e) => updateParams({ country: e.target.value })}
+                className="w-full rounded-xl border border-[#DDD2FA] dark:border-[#342657] bg-[#F8F5FF] dark:bg-[#120C21] px-3 py-2.5 text-sm text-[#24133D] dark:text-[#F5F2FF] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30"
+              >
+                <option value="all">All Countries (10)</option>
+                {COUNTRIES.map((c) => (
+                  <option key={c.code} value={c.code}>
+                    {c.flag} {c.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            {/* Category */}
+            <label className="block space-y-1.5">
+              <span className="text-xs font-semibold text-[#52406E] dark:text-[#C4B8DE]">
+                Category
+              </span>
+              <select
+                value={selectedCategory}
+                onChange={(e) => updateParams({ category: e.target.value })}
+                className="w-full rounded-xl border border-[#DDD2FA] dark:border-[#342657] bg-[#F8F5FF] dark:bg-[#120C21] px-3 py-2.5 text-sm text-[#24133D] dark:text-[#F5F2FF] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30"
+              >
+                <option value="all">All Categories ({CATEGORIES.length})</option>
+                {CATEGORIES.map((cat) => (
+                  <option key={cat.slug} value={cat.slug}>
+                    {cat.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            {/* Tool Type */}
+            <label className="block space-y-1.5">
+              <span className="text-xs font-semibold text-[#52406E] dark:text-[#C4B8DE]">
+                Tool Type
+              </span>
+              <select
+                value={selectedType}
+                onChange={(e) => updateParams({ type: e.target.value })}
+                className="w-full rounded-xl border border-[#DDD2FA] dark:border-[#342657] bg-[#F8F5FF] dark:bg-[#120C21] px-3 py-2.5 text-sm text-[#24133D] dark:text-[#F5F2FF] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30"
+              >
+                <option value="all">All Types</option>
+                {TOOL_TYPE_OPTIONS.map((tp) => (
+                  <option key={tp.value} value={tp.value}>
+                    {tp.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            {/* Sort */}
+            <label className="block space-y-1.5">
+              <span className="text-xs font-semibold text-[#52406E] dark:text-[#C4B8DE]">
+                Sort By
+              </span>
+              <select
+                value={sortBy}
+                onChange={(e) => updateParams({ sort: e.target.value })}
+                className="w-full rounded-xl border border-[#DDD2FA] dark:border-[#342657] bg-[#F8F5FF] dark:bg-[#120C21] px-3 py-2.5 text-sm text-[#24133D] dark:text-[#F5F2FF] focus:outline-none focus:ring-2 focus:ring-[#7C3AED]/30"
+              >
+                {SORT_OPTIONS.map((opt) => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+
+          {/* Toggle Flags + Category Quick Tabs */}
+          <div className="pt-3 border-t border-[#EFE9FC] dark:border-[#2B1F4A] flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                aria-pressed={popularOnly}
+                onClick={() => updateParams({ popular: popularOnly ? null : '1' })}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 ${
+                  popularOnly
+                    ? 'bg-[#7C3AED] text-white border-[#7C3AED]'
+                    : 'bg-[#F8F5FF] dark:bg-[#120C21] border-[#DDD2FA] dark:border-[#342657] text-[#24133D] dark:text-[#EDE8FA] hover:border-[#7C3AED]'
+                }`}
+              >
+                <Star className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Popular</span>
+              </button>
+
+              <button
+                type="button"
+                aria-pressed={recentOnly}
+                onClick={() => updateParams({ recent: recentOnly ? null : '1' })}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-colors whitespace-nowrap shrink-0 ${
+                  recentOnly
+                    ? 'bg-[#EC4899] text-white border-[#EC4899]'
+                    : 'bg-[#F8F5FF] dark:bg-[#120C21] border-[#DDD2FA] dark:border-[#342657] text-[#24133D] dark:text-[#EDE8FA] hover:border-[#EC4899]'
+                }`}
+              >
+                <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Recently Added</span>
+              </button>
+            </div>
+
+            {activeChips.length > 0 && (
+              <button
+                type="button"
+                onClick={clearAllFilters}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#7C3AED] dark:text-[#C084FC] hover:underline whitespace-nowrap"
+              >
+                <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Clear All Filters</span>
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Category Quick Pills */}
         <div
           role="tablist"
-          aria-label="Filter tools by category"
+          aria-label="Quick category filter"
           className="flex flex-wrap items-center gap-2"
         >
           <button
             type="button"
             role="tab"
             aria-selected={selectedCategory === 'all'}
-            onClick={() => setSelectedCategory('all')}
+            onClick={() => updateParams({ category: null })}
             className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ${
               selectedCategory === 'all'
-                ? 'bg-[#7C3AED] text-white shadow-xs'
-                : 'bg-white dark:bg-[#18181D] border border-[#E7E5E0] dark:border-[#27272F] text-[#525252] dark:text-[#A1A1AA] hover:border-[#7C3AED]/60 hover:text-[#171717] dark:hover:text-white'
+                ? 'bg-[#4C1D95] dark:bg-[#7C3AED] text-white shadow-xs'
+                : 'bg-white dark:bg-[#1A132D] border border-[#DDD2FA] dark:border-[#342657] text-[#52406E] dark:text-[#C4B8DE] hover:border-[#7C3AED]/70 hover:text-[#24133D] dark:hover:text-white'
             }`}
           >
-            All ({TOOLS.length})
+            All ({CATALOG_TOOLS.length})
           </button>
           {CATEGORIES.map((cat) => (
             <button
@@ -101,16 +388,43 @@ export function AllToolsPage() {
               type="button"
               role="tab"
               aria-selected={selectedCategory === cat.slug}
-              onClick={() => setSelectedCategory(cat.slug)}
+              onClick={() => updateParams({ category: cat.slug })}
               className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 ${
                 selectedCategory === cat.slug
-                  ? 'bg-[#7C3AED] text-white shadow-xs'
-                  : 'bg-white dark:bg-[#18181D] border border-[#E7E5E0] dark:border-[#27272F] text-[#525252] dark:text-[#A1A1AA] hover:border-[#7C3AED]/60 hover:text-[#171717] dark:hover:text-white'
+                  ? 'bg-[#4C1D95] dark:bg-[#7C3AED] text-white shadow-xs'
+                  : 'bg-white dark:bg-[#1A132D] border border-[#DDD2FA] dark:border-[#342657] text-[#52406E] dark:text-[#C4B8DE] hover:border-[#7C3AED]/70 hover:text-[#24133D] dark:hover:text-white'
               }`}
             >
               {cat.name}
             </button>
           ))}
+        </div>
+
+        {/* Result Count & Active Chips */}
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <p className="text-sm font-medium text-[#52406E] dark:text-[#B9ADD2]">
+            Showing{' '}
+            <span className="font-mono font-bold text-[#24133D] dark:text-[#F5F2FF]">
+              {filteredTools.length}
+            </span>{' '}
+            of {CATALOG_TOOLS.length} tools
+          </p>
+
+          {activeChips.length > 0 && (
+            <div className="flex flex-wrap items-center gap-2">
+              {activeChips.map((chip) => (
+                <button
+                  key={chip.key}
+                  type="button"
+                  onClick={chip.onRemove}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F1EBFE] dark:bg-[#2B1E4E] text-[#4C1D95] dark:text-[#E9D5FF] text-xs font-medium hover:bg-[#E5D7FD] dark:hover:bg-[#3A2869] transition-colors"
+                >
+                  <span>{chip.label}</span>
+                  <X className="w-3 h-3" aria-hidden="true" />
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
@@ -122,22 +436,20 @@ export function AllToolsPage() {
           ))}
         </div>
       ) : (
-        <div className="rounded-2xl border border-[#E7E5E0] dark:border-[#27272F] bg-white dark:bg-[#18181D] p-10 text-center">
-          <h2 className="text-lg font-bold text-[#171717] dark:text-[#F5F5F7]">
+        <div className="rounded-2xl border border-[#DDD2FA] dark:border-[#342657] bg-white dark:bg-[#1A132D] p-10 text-center">
+          <h2 className="text-lg font-bold text-[#24133D] dark:text-[#F5F2FF]">
             No matching tools found
           </h2>
-          <p className="mt-2 text-sm text-[#525252] dark:text-[#A1A1AA]">
-            We couldn&apos;t find any tool matching &ldquo;{query}&rdquo; in this category. Try clearing your filter or searching a broader term.
+          <p className="mt-2 text-sm text-[#52406E] dark:text-[#B9ADD2] max-w-md mx-auto">
+            Your current combination of search text and filters didn&apos;t match any tools. Clear
+            one or more filters to view the full 36-tool catalog.
           </p>
           <button
             type="button"
-            onClick={() => {
-              handleQueryChange('');
-              setSelectedCategory('all');
-            }}
+            onClick={clearAllFilters}
             className="mt-5 px-5 py-2.5 rounded-xl bg-[#7C3AED] text-white text-sm font-semibold hover:bg-[#6D28D9] transition-colors"
           >
-            Reset Filters
+            Clear All Filters
           </button>
         </div>
       )}
@@ -147,8 +459,8 @@ export function AllToolsPage() {
 
       {/* Recently Used Tools */}
       {recentTools.length > 0 && (
-        <section className="mt-16 pt-12 border-t border-[#E7E5E0] dark:border-[#24242E]">
-          <h2 className="text-xl font-bold text-[#171717] dark:text-[#F5F5F7] mb-5">
+        <section className="mt-16 pt-12 border-t border-[#E5DCFA] dark:border-[#261B42]">
+          <h2 className="text-xl font-bold text-[#24133D] dark:text-[#F5F2FF] mb-5">
             Recently Used in This Browser
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">

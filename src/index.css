@@ -5,14 +5,24 @@
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
+  /* RajMusicBox Official Brand Palette */
+  --color-midnight-purple: #4C1D95;
+  --color-electric-violet: #7C3AED;
+  --color-neon-purple: #A855F7;
+  --color-electric-cyan: #06B6D4;
+  --color-music-pink: #EC4899;
+
   --color-brand-primary: #7C3AED;
-  --color-brand-secondary: #4F46E5;
-  --color-brand-accent: #A78BFA;
-  --color-surface-light: #FFFDF7;
-  --color-surface-dark: #0F0F12;
-  --color-card-dark: #18181D;
-  --color-ink-main: #171717;
-  --color-ink-secondary: #737373;
+  --color-brand-secondary: #4C1D95;
+  --color-brand-accent: #A855F7;
+  --color-surface-light: #F8F5FF;
+  --color-surface-dark: #100B1D;
+  --color-card-light: #FFFFFF;
+  --color-card-dark: #1A132D;
+  --color-border-light: #E6DEFA;
+  --color-border-dark: #2D224A;
+  --color-ink-main: #24133D;
+  --color-ink-secondary: #5B4B75;
 }
 
 @layer base {
@@ -25,9 +35,13 @@
   body {
     overflow-x: clip;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    background-color: #F8F5FF;
+    color: #24133D;
   }
 
   .dark body {
+    background-color: #100B1D;
+    color: #F5F2FF;
     letter-spacing: 0.005em;
   }
 
@@ -49,7 +63,7 @@ input[type="range"] {
 }
 
 .dark input[type="range"] {
-  accent-color: #A78BFA;
+  accent-color: #A855F7;
 }
 
 @keyframes wavePulse {
@@ -70,4 +84,15 @@ input[type="range"] {
   .animate-wave-bar {
     animation: none !important;
   }
+}
+
+/* Subtle acoustic wave backdrop pattern */
+.bg-audio-grid {
+  background-image: radial-gradient(circle at 1px 1px, rgba(124, 58, 237, 0.09) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+.dark .bg-audio-grid {
+  background-image: radial-gradient(circle at 1px 1px, rgba(168, 85, 247, 0.14) 1px, transparent 0);
+  background-size: 28px 28px;
 }

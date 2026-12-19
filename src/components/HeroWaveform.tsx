@@ -7,82 +7,94 @@ const WAVE_BARS = [
 
 export function HeroWaveform() {
   return (
-    <div className="relative rounded-3xl border border-[#E5E0F5] dark:border-[#2C2545] bg-white dark:bg-[#16151E] p-6 sm:p-7 shadow-sm overflow-hidden">
-      {/* Subtle ambient violet sheen */}
+    <div className="relative rounded-3xl border border-[#DDD2FA] dark:border-[#342657] bg-[#160F29] shadow-lg overflow-hidden">
+      {/* Generated studio visual background with safe gradient fallback */}
+      <img
+        src="/src/assets/images/hero_audio_studio_1797678360901.jpg"
+        alt="Modern music production studio desk with glowing purple, cyan, and pink sound waves"
+        className="w-full h-full object-cover absolute inset-0 opacity-65"
+        loading="eager"
+      />
+      {/* Rich scrim ensuring crisp WCAG AA legibility over studio image */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-20 -right-20 w-56 h-56 rounded-full bg-[#7C3AED]/12 dark:bg-[#7C3AED]/20 blur-3xl"
+        className="absolute inset-0 bg-gradient-to-b from-[#100B1D]/85 via-[#4C1D95]/60 to-[#100B1D]/92"
       />
 
-      <div className="relative flex items-center justify-between gap-4 pb-5 border-b border-[#F1EEF9] dark:border-[#242136]">
-        <div>
-          <p className="text-xs font-medium text-[#737373] dark:text-[#A1A1AA]">
-            Acoustic Reference Studio
-          </p>
-          <p className="text-base font-bold text-[#171717] dark:text-[#F5F5F7] mt-0.5">
-            Live Precision Utilities
-          </p>
+      <div className="relative p-6 sm:p-7 flex flex-col justify-between min-h-[20rem]">
+        <div className="flex items-center justify-between gap-4 pb-5 border-b border-white/15">
+          <div>
+            <p className="text-xs font-medium text-[#D5C9EE]">
+              Browser-Local Audio Studio
+            </p>
+            <p className="text-base font-bold text-white mt-0.5">
+              36 Precision Music &amp; Audio Tools
+            </p>
+          </div>
+          <div className="text-right font-mono tabular-nums">
+            <div className="text-sm font-bold text-[#06B6D4]">120.0 BPM</div>
+            <div className="text-xs text-[#D5C9EE]">A4 = 440 Hz · 48 kHz</div>
+          </div>
         </div>
-        <div className="text-right font-mono tabular-nums">
-          <div className="text-sm font-bold text-[#7C3AED] dark:text-[#A78BFA]">120.0 BPM</div>
-          <div className="text-xs text-[#737373] dark:text-[#A1A1AA]">A4 = 440 Hz · 4/4</div>
+
+        {/* Animated Sound Wave Visualizer */}
+        <div
+          aria-label="Animated purple, cyan, and pink audio waveform visualizer"
+          role="img"
+          className="my-7 h-28 sm:h-32 flex items-end justify-between gap-1.5 sm:gap-2 px-1"
+        >
+          {WAVE_BARS.map((heightPct, idx) => {
+            const isPink = idx % 5 === 0;
+            const isCyan = idx % 3 === 1;
+            return (
+              <div
+                key={idx}
+                style={{
+                  height: `${heightPct}%`,
+                  animationDelay: `${(idx * 0.1).toFixed(2)}s`,
+                }}
+                className={`flex-1 rounded-full animate-wave-bar ${
+                  isPink
+                    ? 'bg-gradient-to-t from-[#7C3AED] to-[#EC4899]'
+                    : isCyan
+                      ? 'bg-gradient-to-t from-[#4C1D95] to-[#06B6D4]'
+                      : 'bg-gradient-to-t from-[#4C1D95]/90 to-[#A855F7]'
+                }`}
+              />
+            );
+          })}
         </div>
-      </div>
 
-      {/* Music Waveform Visualizer */}
-      <div
-        aria-label="Decorative violet music waveform graphic"
-        role="img"
-        className="relative my-7 h-32 sm:h-36 flex items-end justify-between gap-1.5 sm:gap-2 px-1"
-      >
-        {WAVE_BARS.map((heightPct, idx) => {
-          const isAccent = idx % 4 === 0 || idx === 8 || idx === 13;
-          return (
-            <div
-              key={idx}
-              style={{
-                height: `${heightPct}%`,
-                animationDelay: `${(idx * 0.11).toFixed(2)}s`,
-              }}
-              className={`flex-1 rounded-full animate-wave-bar ${
-                isAccent
-                  ? 'bg-gradient-to-t from-[#4F46E5] to-[#7C3AED] dark:from-[#6366F1] dark:to-[#A78BFA]'
-                  : 'bg-[#7C3AED]/28 dark:bg-[#A78BFA]/30'
-              }`}
-            />
-          );
-        })}
-      </div>
-
-      {/* Real quick-jump reference benchmarks */}
-      <div className="relative grid grid-cols-3 gap-3 pt-4 border-t border-[#F1EEF9] dark:border-[#242136] text-left">
-        <Link
-          to="/tools/tempo-converter"
-          className="group rounded-xl p-2.5 -m-1 hover:bg-[#FAF8F2] dark:hover:bg-[#1E1C2A] transition-colors"
-        >
-          <p className="text-[11px] font-medium text-[#737373] dark:text-[#A1A1AA]">1/4 Note Delay</p>
-          <p className="font-mono tabular-nums text-sm font-bold text-[#171717] dark:text-[#F5F5F7] group-hover:text-[#7C3AED] dark:group-hover:text-[#A78BFA]">
-            500.0 ms
-          </p>
-        </Link>
-        <Link
-          to="/tools/frequency-to-note"
-          className="group rounded-xl p-2.5 -m-1 hover:bg-[#FAF8F2] dark:hover:bg-[#1E1C2A] transition-colors"
-        >
-          <p className="text-[11px] font-medium text-[#737373] dark:text-[#A1A1AA]">Middle C4</p>
-          <p className="font-mono tabular-nums text-sm font-bold text-[#171717] dark:text-[#F5F5F7] group-hover:text-[#7C3AED] dark:group-hover:text-[#A78BFA]">
-            261.63 Hz
-          </p>
-        </Link>
-        <Link
-          to="/tools/audio-sample-rate-calculator"
-          className="group rounded-xl p-2.5 -m-1 hover:bg-[#FAF8F2] dark:hover:bg-[#1E1C2A] transition-colors"
-        >
-          <p className="text-[11px] font-medium text-[#737373] dark:text-[#A1A1AA]">48kHz / 24-bit</p>
-          <p className="font-mono tabular-nums text-sm font-bold text-[#171717] dark:text-[#F5F5F7] group-hover:text-[#7C3AED] dark:group-hover:text-[#A78BFA]">
-            2,304 kbps
-          </p>
-        </Link>
+        {/* Quick-jump live tool benchmarks */}
+        <div className="grid grid-cols-3 gap-3 pt-4 border-t border-white/15 text-left">
+          <Link
+            to="/tools/audio-converter"
+            className="group rounded-xl p-2 -m-1 hover:bg-white/10 transition-colors"
+          >
+            <p className="text-[11px] font-medium text-[#D5C9EE]">Export Audio</p>
+            <p className="font-mono text-xs sm:text-sm font-bold text-white group-hover:text-[#06B6D4]">
+              16/24/32f WAV
+            </p>
+          </Link>
+          <Link
+            to="/tools/bpm-finder"
+            className="group rounded-xl p-2 -m-1 hover:bg-white/10 transition-colors"
+          >
+            <p className="text-[11px] font-medium text-[#D5C9EE]">BPM &amp; Key</p>
+            <p className="font-mono text-xs sm:text-sm font-bold text-white group-hover:text-[#EC4899]">
+              Local DSP
+            </p>
+          </Link>
+          <Link
+            to="/tools/online-voice-recorder"
+            className="group rounded-xl p-2 -m-1 hover:bg-white/10 transition-colors"
+          >
+            <p className="text-[11px] font-medium text-[#D5C9EE]">Studio Mic</p>
+            <p className="font-mono text-xs sm:text-sm font-bold text-white group-hover:text-[#A855F7]">
+              Zero Upload
+            </p>
+          </Link>
+        </div>
       </div>
     </div>
   );

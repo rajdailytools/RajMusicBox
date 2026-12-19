@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Info, Pause, Play, RotateCcw, Save, Trash2 } from 'lucide-react';
-import { formatDurationSeconds } from '../utils/musicMath';
+import { formatDurationSeconds, playTonePreview } from '../utils/musicMath';
 import { CopyButton } from '../components/CopyButton';
 
 interface PracticeSession {
@@ -62,8 +62,29 @@ export function PracticeTimeTrackerTool() {
   const [elapsedSeconds, setElapsedSeconds] = useState<number>(0);
   const [statusMessage, setStatusMessage] = useState<string>('');
 
+  const [timerMode, setTimerMode] = useState<'stopwatch' | 'countdown'>('stopwatch');
+  const [countdownMinutes, setCountdownMinutes] = useState<number>(15);
+  const [countdownRemaining, setCountdownRemaining] = useState<number>(15 * 60);
+  const [countdownRunning, setCountdownRunning] = useState<boolean>(false);
+
   const accumulatedSecRef = useRef<number>(0);
   const startedAtMsRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (!countdownRunning) return;
+    const id = window.setInterval(() => {
+      setCountdownRemaining((prev) => {
+        if (prev <= 1) {
+          setCountdownRunning(false);
+          playTonePreview([523.25, 659.25, 783.99], 0.55);
+          setStatusMessage('Countdown complete! Great practice session.');
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [countdownRunning]);
 
   useEffect(() => {
     try {
@@ -177,6 +198,85 @@ export function PracticeTimeTrackerTool() {
     <div className="space-y-8">
       {/* Live Timer & Controls */}
       <div className="rounded-2xl border border-[#EFECE5] dark:border-[#262632] bg-[#FAF8F2] dark:bg-[#121217] p-6 sm:p-8 text-center">
+        <div className="inline-flex rounded-xl border border-[#D8CCF5] dark:border-[#392B5E] bg-white dark:bg-[#18181D] p-1 mb-5">
+          <button
+            type="button"
+            onClick={() => {
+              setCountdownRunning(false);
+              setTimerMode('stopwatch');
+            }}
+            className={`px-4 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
+              timerMode === 'stopwatch' ? 'bg-[#7C3AED] text-white' : 'text-[#5B4B75] dark:text-[#B9ADD2]'
+            }`}
+          >
+            Stopwatch
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setIsRunning(false);
+              setTimerMode('countdown');
+            }}
+            className={`px-4 py-1.5 rounded-lg text-xs font-semibold cursor-pointer ${
+              timerMode === 'countdown' ? 'bg-[#7C3AED] text-white' : 'text-[#5B4B75] dark:text-[#B9ADD2]'
+            }`}
+          >
+            Countdown Timer
+          </button>
+        </div>
+
+        {timerMode === 'countdown' ? (
+          <div className="space-y-4">
+            <div className="font-mono tabular-nums text-5xl sm:text-6xl font-extrabold tracking-tight text-[#7C3AED] dark:text-[#06B6D4]">
+              {formatDurationSeconds(countdownRemaining).mmss}
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              {[5, 10, 15, 25, 30, 45].map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  onClick={() => {
+                    setCountdownRunning(false);
+                    setCountdownMinutes(m);
+                    setCountdownRemaining(m * 60);
+                  }}
+                  className={`px-3 py-1 rounded-lg text-xs font-semibold border cursor-pointer ${
+                    countdownMinutes === m
+                      ? 'bg-[#7C3AED] border-[#7C3AED] text-white'
+                      : 'border-[#E2DFD7] dark:border-[#2C2C36] text-[#171717] dark:text-[#F5F5F7]'
+                  }`}
+                >
+                  {m} min
+                </button>
+              ))}
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+              <button
+                type="button"
+                onClick={() => setCountdownRunning((r) => !r)}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#EC4899] text-white text-sm font-bold cursor-pointer"
+              >
+                {countdownRunning ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 fill-current" />}
+                <span>{countdownRunning ? 'Pause' : 'Start Countdown'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setCountdownRunning(false);
+                  setCountdownRemaining(countdownMinutes * 60);
+                }}
+                className="inline-flex items-center gap-2 px-4 py-3 rounded-xl border border-[#E2DFD7] dark:border-[#2C2C36] bg-white dark:bg-[#18181D] text-sm font-semibold text-[#171717] dark:text-[#F5F5F7] cursor-pointer"
+              >
+                <RotateCcw className="w-4 h-4" />
+                <span>Reset</span>
+              </button>
+            </div>
+            {statusMessage && (
+              <p className="text-xs font-medium text-[#7C3AED] dark:text-[#A78BFA]">{statusMessage}</p>
+            )}
+          </div>
+        ) : (
+          <>
         <p className="text-xs font-semibold text-[#737373] dark:text-[#A1A1AA]">
           {isRunning ? 'Session In Progress' : elapsedSeconds > 0 ? 'Session Paused' : 'Ready to Practice'}
         </p>
@@ -245,6 +345,8 @@ export function PracticeTimeTrackerTool() {
           <p className="mt-4 text-xs font-medium text-[#7C3AED] dark:text-[#A78BFA]">
             {statusMessage}
           </p>
+        )}
+          </>
         )}
       </div>
 

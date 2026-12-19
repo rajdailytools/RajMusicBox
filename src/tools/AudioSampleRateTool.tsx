@@ -275,6 +275,50 @@ export function AudioSampleRateTool() {
             </div>
           </div>
 
+          <div className="pt-4 border-t border-[#E7E5E0] dark:border-[#24242E] space-y-3">
+            <h4 className="text-sm font-bold text-[#171717] dark:text-[#F5F5F7]">
+              Estimated Format Comparison ({totalDurationSec}s duration)
+            </h4>
+            <div className="overflow-x-auto rounded-xl border border-[#E7E5E0] dark:border-[#2A2A36] bg-white dark:bg-[#18181D]">
+              <table className="w-full text-xs text-left">
+                <thead className="bg-[#FAF8F2] dark:bg-[#121217] text-[#737373] dark:text-[#A1A1AA]">
+                  <tr>
+                    <th className="px-4 py-2.5 font-semibold">Format</th>
+                    <th className="px-4 py-2.5 font-semibold">Typical Bitrate</th>
+                    <th className="px-4 py-2.5 font-semibold text-right">Est. Size</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#EFECE5] dark:divide-[#262632] font-mono text-[#171717] dark:text-[#F5F5F7]">
+                  <tr>
+                    <td className="px-4 py-2 font-sans font-semibold">Uncompressed WAV / AIFF</td>
+                    <td className="px-4 py-2">{result.bitrateKbps.toFixed(0)} kbps</td>
+                    <td className="px-4 py-2 text-right font-bold">{result.megabytesDecimal.toFixed(2)} MB</td>
+                  </tr>
+                  <tr>
+                    <td className="px-4 py-2 font-sans font-semibold">FLAC Lossless (est. ~55%)</td>
+                    <td className="px-4 py-2">~{(result.bitrateKbps * 0.55).toFixed(0)} kbps</td>
+                    <td className="px-4 py-2 text-right">{(result.megabytesDecimal * 0.55).toFixed(2)} MB</td>
+                  </tr>
+                  <tr>
+                    <td className="px-4 py-2 font-sans font-semibold">MP3 High Quality</td>
+                    <td className="px-4 py-2">320 kbps CBR</td>
+                    <td className="px-4 py-2 text-right">{((320 * 1000 * totalDurationSec) / 8 / 1_000_000).toFixed(2)} MB</td>
+                  </tr>
+                  <tr>
+                    <td className="px-4 py-2 font-sans font-semibold">MP3 Standard</td>
+                    <td className="px-4 py-2">192 kbps CBR</td>
+                    <td className="px-4 py-2 text-right">{((192 * 1000 * totalDurationSec) / 8 / 1_000_000).toFixed(2)} MB</td>
+                  </tr>
+                  <tr>
+                    <td className="px-4 py-2 font-sans font-semibold">MP3 / AAC Streaming</td>
+                    <td className="px-4 py-2">128 kbps CBR</td>
+                    <td className="px-4 py-2 text-right">{((128 * 1000 * totalDurationSec) / 8 / 1_000_000).toFixed(2)} MB</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
           <div className="pt-4 border-t border-[#E7E5E0] dark:border-[#24242E] flex flex-wrap items-center gap-3">
             <button
               type="button"

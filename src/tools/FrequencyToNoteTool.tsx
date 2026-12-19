@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { RotateCcw, Volume2 } from 'lucide-react';
-import { frequencyToNote, playTonePreview } from '../utils/musicMath';
+import { CHROMATIC_SHARPS, frequencyToNote, midiToFrequency, playTonePreview } from '../utils/musicMath';
 import { CopyButton } from '../components/CopyButton';
 
 const FREQUENCY_PRESETS = [
@@ -15,8 +15,11 @@ const FREQUENCY_PRESETS = [
 const A4_PRESETS = [415, 432, 440, 442, 444];
 
 export function FrequencyToNoteTool() {
+  const [direction, setDirection] = useState<'hz-to-note' | 'note-to-hz'>('hz-to-note');
   const [freqInput, setFreqInput] = useState<string>('440');
   const [a4Ref, setA4Ref] = useState<string>('440');
+  const [noteIdx, setNoteIdx] = useState<number>(9); // A
+  const [octave, setOctave] = useState<number>(4);
 
   const parsedFreq = Number(freqInput);
   const parsedA4 = Number(a4Ref);
@@ -55,8 +58,94 @@ export function FrequencyToNoteTool() {
       } | Cents: ${result.centsDeviation >= 0 ? '+' : ''}${result.centsDeviation.toFixed(2)}¢ (${tuningStatus}) | Exact Pitch: ${result.exactNoteFrequency.toFixed(2)} Hz | A4 Ref: ${parsedA4} Hz | MIDI: ${result.midiNote}`
     : 'Enter a valid frequency between 16 Hz and 20,000 Hz.';
 
+  const reverseMidi = (octave + 1) * 12 + noteIdx;
+  const reverseHz = isValid || (Number.isFinite(parsedA4) && parsedA4 >= 380 && parsedA4 <= 480)
+    ? midiToFrequency(reverseMidi, parsedA4 || 440)
+    : midiToFrequency(reverseMidi, 440);
+
   return (
     <div className="space-y-8">
+      <div className="inline-flex rounded-xl border border-[#D8CCF5] dark:border-[#392B5E] bg-[#F8F5FF] dark:bg-[#160F29] p-1">
+        <button
+          type="button"
+          onClick={() => setDirection('hz-to-note')}
+          className={`px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer ${
+            direction === 'hz-to-note' ? 'bg-[#7C3AED] text-white' : 'text-[#5B4B75] dark:text-[#B9ADD2]'
+          }`}
+        >
+          Frequency (Hz) → Note
+        </button>
+        <button
+          type="button"
+          onClick={() => setDirection('note-to-hz')}
+          className={`px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer ${
+            direction === 'note-to-hz' ? 'bg-[#7C3AED] text-white' : 'text-[#5B4B75] dark:text-[#B9ADD2]'
+          }`}
+        >
+          Note → Frequency (Hz)
+        </button>
+      </div>
+
+      {direction === 'note-to-hz' ? (
+        <div className="space-y-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 rounded-2xl border border-[#E6DEFA] dark:border-[#2D224A] bg-white dark:bg-[#1A132D] p-5">
+            <label className="text-xs font-bold text-[#24133D] dark:text-[#F5F2FF] space-y-1.5">
+              <span>Note</span>
+              <select
+                value={noteIdx}
+                onChange={(e) => setNoteIdx(Number(e.target.value))}
+                className="w-full rounded-xl border border-[#E2DFD7] dark:border-[#2C2C36] bg-[#FAF8F2] dark:bg-[#121217] px-3 py-2.5 font-mono text-sm font-bold text-[#171717] dark:text-[#F5F5F7]"
+              >
+                {CHROMATIC_SHARPS.map((n, i) => (
+                  <option key={n} value={i}>{n}</option>
+                ))}
+              </select>
+            </label>
+            <label className="text-xs font-bold text-[#24133D] dark:text-[#F5F2FF] space-y-1.5">
+              <span>Octave</span>
+              <select
+                value={octave}
+                onChange={(e) => setOctave(Number(e.target.value))}
+                className="w-full rounded-xl border border-[#E2DFD7] dark:border-[#2C2C36] bg-[#FAF8F2] dark:bg-[#121217] px-3 py-2.5 font-mono text-sm font-bold text-[#171717] dark:text-[#F5F5F7]"
+              >
+                {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((o) => (
+                  <option key={o} value={o}>Octave {o}</option>
+                ))}
+              </select>
+            </label>
+            <label className="text-xs font-bold text-[#24133D] dark:text-[#F5F2FF] space-y-1.5">
+              <span>A4 Reference (Hz)</span>
+              <input
+                type="number"
+                min={380}
+                max={480}
+                value={a4Ref}
+                onChange={(e) => setA4Ref(e.target.value)}
+                className="w-full rounded-xl border border-[#E2DFD7] dark:border-[#2C2C36] bg-[#FAF8F2] dark:bg-[#121217] px-3 py-2.5 font-mono text-sm font-bold text-[#171717] dark:text-[#F5F5F7]"
+              />
+            </label>
+          </div>
+          <div className="rounded-2xl border border-[#EFECE5] dark:border-[#262632] bg-[#FAF8F2] dark:bg-[#121217] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p className="text-xs text-[#737373] dark:text-[#A1A1AA]">
+                {CHROMATIC_SHARPS[noteIdx]}{octave} (MIDI #{reverseMidi}) at A4 = {parsedA4 || 440} Hz
+              </p>
+              <p className="mt-1 font-mono text-4xl sm:text-5xl font-extrabold text-[#7C3AED] dark:text-[#A78BFA]">
+                {reverseHz.toFixed(2)} Hz
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => playTonePreview([reverseHz], 0.7)}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#EC4899] text-white text-sm font-semibold cursor-pointer"
+            >
+              <Volume2 className="w-4 h-4" />
+              <span>Play {CHROMATIC_SHARPS[noteIdx]}{octave}</span>
+            </button>
+          </div>
+        </div>
+      ) : (
+        <>
       {/* Inputs */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         <div>
@@ -233,6 +322,8 @@ export function FrequencyToNoteTool() {
             <CopyButton text={copySummary} />
           </div>
         </div>
+      )}
+        </>
       )}
     </div>
   );

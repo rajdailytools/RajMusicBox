@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { RotateCcw } from 'lucide-react';
 import { formatDurationSeconds } from '../utils/musicMath';
 import { CopyButton } from '../components/CopyButton';
+import { AudioUploadBox } from '../components/AudioUploadBox';
+import { decodeAudioFile, formatBytes, formatTimeMs } from '../utils/audioEngine';
 
 const SIGNATURE_PRESETS = [
   { label: '4/4', num: 4, den: 4 },
@@ -18,6 +20,31 @@ export function SongDurationTool() {
   const [beatsPerBar, setBeatsPerBar] = useState<string>('4');
   const [beatUnit, setBeatUnit] = useState<number>(4);
   const [dawQuarterNoteClock, setDawQuarterNoteClock] = useState<boolean>(true);
+  const [modeTab, setModeTab] = useState<'calc' | 'file'>('calc');
+  const [audioFile, setAudioFile] = useState<File | null>(null);
+  const [audioMeta, setAudioMeta] = useState<{ duration: number; sampleRate: number; channels: number; size: number } | null>(null);
+  const [isDecoding, setIsDecoding] = useState(false);
+  const [fileError, setFileError] = useState<string | null>(null);
+
+  const handleInspectFile = async (f: File) => {
+    setAudioFile(f);
+    setFileError(null);
+    setAudioMeta(null);
+    setIsDecoding(true);
+    try {
+      const buf = await decodeAudioFile(f);
+      setAudioMeta({
+        duration: buf.duration,
+        sampleRate: buf.sampleRate,
+        channels: buf.numberOfChannels,
+        size: f.size,
+      });
+    } catch (e) {
+      setFileError(e instanceof Error ? e.message : 'Unable to decode audio file.');
+    } finally {
+      setIsDecoding(false);
+    }
+  };
 
   const parsedBars = Math.max(0, Number(bars) || 0);
   const parsedBpm = Math.max(1, Number(bpm) || 120);
@@ -48,6 +75,74 @@ export function SongDurationTool() {
 
   return (
     <div className="space-y-8">
+      {/* Mode Switch */}
+      <div className="inline-flex rounded-xl border border-[#D8CCF5] dark:border-[#392B5E] bg-[#F8F5FF] dark:bg-[#160F29] p-1">
+        <button
+          type="button"
+          onClick={() => setModeTab('calc')}
+          className={`px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer ${
+            modeTab === 'calc' ? 'bg-[#7C3AED] text-white' : 'text-[#5B4B75] dark:text-[#B9ADD2]'
+          }`}
+        >
+          Bars &amp; BPM Calculator
+        </button>
+        <button
+          type="button"
+          onClick={() => setModeTab('file')}
+          className={`px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer ${
+            modeTab === 'file' ? 'bg-[#7C3AED] text-white' : 'text-[#5B4B75] dark:text-[#B9ADD2]'
+          }`}
+        >
+          Inspect Audio File
+        </button>
+      </div>
+
+      {modeTab === 'file' ? (
+        <div className="space-y-5">
+          <AudioUploadBox
+            onFileSelected={handleInspectFile}
+            selectedFile={audioFile}
+            onClear={() => {
+              setAudioFile(null);
+              setAudioMeta(null);
+              setFileError(null);
+            }}
+            isLoading={isDecoding}
+            error={fileError}
+          />
+          {audioMeta && (
+            <div className="rounded-2xl border border-[#EFECE5] dark:border-[#262632] bg-[#FAF8F2] dark:bg-[#121217] p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              <div>
+                <p className="text-xs text-[#737373] dark:text-[#A1A1AA]">Exact Duration</p>
+                <p className="mt-1 font-mono text-3xl font-extrabold text-[#7C3AED] dark:text-[#A78BFA]">
+                  {formatTimeMs(audioMeta.duration)}
+                </p>
+                <p className="mt-1 text-xs font-mono text-[#737373]">{audioMeta.duration.toFixed(3)} sec</p>
+              </div>
+              <div>
+                <p className="text-xs text-[#737373] dark:text-[#A1A1AA]">Estimated Bars at {parsedBpm} BPM</p>
+                <p className="mt-1 font-mono text-2xl font-bold text-[#171717] dark:text-[#F5F5F7]">
+                  {((audioMeta.duration * parsedBpm) / (60 * effectiveQuarterBeatsPerBar)).toFixed(1)}
+                </p>
+                <p className="mt-1 text-xs text-[#737373]">in {parsedNumerator}/{beatUnit}</p>
+              </div>
+              <div>
+                <p className="text-xs text-[#737373] dark:text-[#A1A1AA]">Sample Rate &amp; Channels</p>
+                <p className="mt-1 font-mono text-xl font-bold text-[#171717] dark:text-[#F5F5F7]">
+                  {(audioMeta.sampleRate / 1000).toFixed(1)} kHz · {audioMeta.channels} ch
+                </p>
+              </div>
+              <div>
+                <p className="text-xs text-[#737373] dark:text-[#A1A1AA]">File Size</p>
+                <p className="mt-1 font-mono text-xl font-bold text-[#171717] dark:text-[#F5F5F7]">
+                  {formatBytes(audioMeta.size)}
+                </p>
+              </div>
+            </div>
+          )}
+        </div>
+      ) : (
+        <>
       {/* Inputs */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         <div>
@@ -220,6 +315,8 @@ export function SongDurationTool() {
             <CopyButton text={copyText} />
           </div>
         </div>
+      )}
+        </>
       )}
     </div>
   );
