@@ -56,6 +56,7 @@ function buildSitemap() {
     '/',
     '/tools',
     '/categories',
+    '/countries',
     '/about',
     '/contact',
     '/privacy-policy',

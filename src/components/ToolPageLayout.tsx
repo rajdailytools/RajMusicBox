@@ -1,14 +1,15 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Check, ChevronRight, Info, ShieldCheck } from 'lucide-react';
-import { getToolBySlug, ToolDefinition } from '../data/tools';
-import { getCategoryBySlug } from '../data/categories';
+import { Check, ChevronRight, Heart, Info, ShieldCheck } from 'lucide-react';
+import { CATALOG_TOOLS, getToolBySlug, ToolDefinition } from '../data/tools';
+import { findPrimaryCategoryForTool, getToolNeonVariant } from '../data/categoryTools';
 import { SeoHead } from './SeoHead';
-import { ToolIcon } from './ToolIcon';
+import { Circular3DIcon } from './Circular3DIcon';
 import { AdSlot } from './AdSlot';
-import { ToolCard } from './ToolCard';
+import { CircularToolCard } from './CircularToolCard';
 import { FaqAccordion } from './FaqAccordion';
 import { useRecentTools } from '../hooks/useRecentTools';
+import { useFavorites } from '../hooks/useFavorites';
 
 interface ToolPageLayoutProps {
   tool: ToolDefinition;
@@ -16,8 +17,11 @@ interface ToolPageLayoutProps {
 }
 
 export function ToolPageLayout({ tool, children }: ToolPageLayoutProps) {
-  const category = getCategoryBySlug(tool.category);
+  const category = findPrimaryCategoryForTool(tool);
   const { recordToolVisit } = useRecentTools();
+  const { isFavorite, toggleFavorite } = useFavorites();
+  const saved = isFavorite(tool.slug);
+  const variant = getToolNeonVariant(tool.slug);
 
   useEffect(() => {
     recordToolVisit(tool.slug);
@@ -35,7 +39,7 @@ export function ToolPageLayout({ tool, children }: ToolPageLayoutProps) {
   ];
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
       <SeoHead
         title={tool.seoTitle}
         description={tool.seoDescription}
@@ -52,13 +56,13 @@ export function ToolPageLayout({ tool, children }: ToolPageLayoutProps) {
       {/* Breadcrumb Navigation */}
       <nav
         aria-label="Breadcrumb"
-        className="flex flex-wrap items-center gap-1.5 text-xs text-[#5B4B75] dark:text-[#B9ADD2] mb-6"
+        className="flex flex-wrap items-center gap-1.5 text-xs text-[#1B544B] dark:text-[#D8F5EE]/75 mb-6"
       >
-        <Link to="/" className="hover:text-[#7C3AED] dark:hover:text-[#06B6D4] transition-colors">
+        <Link to="/" className="hover:text-[#007D58] dark:hover:text-[#00F5A0] transition-colors">
           Home
         </Link>
         <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-        <Link to="/tools" className="hover:text-[#7C3AED] dark:hover:text-[#06B6D4] transition-colors">
+        <Link to="/tools" className="hover:text-[#007D58] dark:hover:text-[#00F5A0] transition-colors">
           All Tools
         </Link>
         {category && (
@@ -66,38 +70,52 @@ export function ToolPageLayout({ tool, children }: ToolPageLayoutProps) {
             <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
             <Link
               to={`/categories/${category.slug}`}
-              className="hover:text-[#7C3AED] dark:hover:text-[#06B6D4] transition-colors"
+              className="hover:text-[#007D58] dark:hover:text-[#00F5A0] transition-colors"
             >
               {category.name}
             </Link>
           </>
         )}
         <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-        <span className="font-medium text-[#24133D] dark:text-[#F5F2FF]">{tool.name}</span>
+        <span className="font-semibold text-[#002420] dark:text-white">{tool.name}</span>
       </nav>
 
-      {/* Header */}
-      <header className="mb-8">
-        <div className="flex items-center gap-3 mb-3">
-          <span className="w-11 h-11 rounded-xl bg-[#7C3AED]/10 dark:bg-[#A855F7]/20 text-[#7C3AED] dark:text-[#A855F7] flex items-center justify-center shrink-0">
-            <ToolIcon name={tool.iconName} className="w-5 h-5" />
-          </span>
-          <div className="text-xs font-medium text-[#5B4B75] dark:text-[#B9ADD2]">
-            {category?.name ?? 'Music Utility'} · Free Browser Tool
+      {/* Tool Header with Circular 3D Icon & Favorite Toggle */}
+      <header className="mb-7 rounded-3xl rmb-glass p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 min-w-0">
+          <Circular3DIcon toolIcon={tool.iconName} variant={variant} size="lg" />
+          <div className="min-w-0">
+            <div className="text-xs font-bold uppercase tracking-wider text-[#007D58] dark:text-[#00F5A0] mb-1">
+              {category?.name ?? 'Music Utility'}
+            </div>
+            <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#002420] dark:text-white leading-tight">
+              {tool.name}
+            </h1>
+            <p className="mt-2 text-sm sm:text-base leading-relaxed text-[#1B544B] dark:text-[#D8F5EE]/90 max-w-2xl">
+              {tool.intro}
+            </p>
           </div>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#24133D] dark:text-[#F5F2FF]">
-          {tool.name}
-        </h1>
-        <p className="mt-3 text-base leading-relaxed text-[#5B4B75] dark:text-[#B9ADD2] max-w-3xl">
-          {tool.intro}
-        </p>
+
+        <button
+          type="button"
+          onClick={() => toggleFavorite(tool.slug)}
+          aria-pressed={saved}
+          className={`shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold border-2 transition-all cursor-pointer self-start sm:self-center ${
+            saved
+              ? 'border-[#F000B8] bg-[#F000B8] text-white shadow-[0_0_20px_rgba(240,0,184,0.45)]'
+              : 'border-[#B8E6D7] dark:border-[#00F5A0]/35 bg-white/80 dark:bg-[#002B25] text-[#002420] dark:text-white hover:border-[#F000B8]'
+          }`}
+        >
+          <Heart className={`w-4 h-4 ${saved ? 'fill-white' : 'text-[#F000B8]'}`} aria-hidden="true" />
+          <span>{saved ? 'Saved' : 'Save Tool'}</span>
+        </button>
       </header>
 
       {/* Interactive Tool Surface */}
       <section
         aria-label={`${tool.name} interactive utility`}
-        className="rounded-3xl border border-[#E6DEFA] dark:border-[#2D224A] bg-white dark:bg-[#1A132D] p-5 sm:p-8 shadow-sm"
+        className="rounded-3xl rmb-glass p-5 sm:p-8 shadow-[0_16px_48px_rgba(0,0,0,0.18)] dark:shadow-[0_20px_56px_rgba(0,0,0,0.5)]"
       >
         {children}
       </section>
@@ -105,33 +123,31 @@ export function ToolPageLayout({ tool, children }: ToolPageLayoutProps) {
       {/* Designated Adsterra Placement #3 */}
       <AdSlot placement="tool-below-interface" className="mt-12 mb-6" />
 
-      <div className="mt-14 pt-10 border-t border-[#E6DEFA] dark:border-[#261C40] xl:flex xl:items-start xl:gap-8">
-        <div className="min-w-0 flex-1 space-y-12">
+      <div className="mt-12 pt-10 border-t border-[#CBECE0] dark:border-[#00F5A0]/15 xl:flex xl:items-start xl:gap-8">
+        <div className="min-w-0 flex-1 space-y-10">
           {/* How It Works */}
-          <section className="rounded-2xl border border-[#E6DEFA] dark:border-[#2D224A] bg-white dark:bg-[#1A132D] p-6 space-y-3">
-            <h2 className="text-xl font-bold text-[#24133D] dark:text-[#F5F2FF]">
-              How It Works
-            </h2>
-            <p className="text-sm sm:text-base leading-relaxed text-[#5B4B75] dark:text-[#B9ADD2]">
+          <section className="rounded-3xl rmb-glass p-6 space-y-3">
+            <h2 className="text-xl font-bold text-[#002420] dark:text-white">How It Works</h2>
+            <p className="text-sm sm:text-base leading-relaxed text-[#1B544B] dark:text-[#D8F5EE]/85">
               {tool.howItWorks}
             </p>
           </section>
 
           {/* How to Use */}
           <section>
-            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#24133D] dark:text-[#F5F2FF] mb-5">
+            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#002420] dark:text-white mb-5">
               How to Use the {tool.name}
             </h2>
-            <ol className="space-y-3.5">
+            <ol className="space-y-3">
               {tool.howToUse.map((step, index) => (
                 <li
                   key={step}
-                  className="flex items-start gap-3.5 rounded-2xl border border-[#E6DEFA] dark:border-[#2D224A] bg-white dark:bg-[#1A132D] px-5 py-4"
+                  className="flex items-start gap-3.5 rounded-2xl rmb-glass px-5 py-4"
                 >
-                  <span className="font-mono text-sm font-bold text-[#7C3AED] dark:text-[#06B6D4] shrink-0 pt-0.5">
+                  <span className="font-mono text-sm font-bold text-[#007D58] dark:text-[#00F5A0] shrink-0 pt-0.5">
                     0{index + 1}
                   </span>
-                  <span className="text-sm sm:text-base leading-relaxed text-[#24133D] dark:text-[#E5DCF8]">
+                  <span className="text-sm sm:text-base leading-relaxed text-[#002420] dark:text-[#D8F5EE]">
                     {step}
                   </span>
                 </li>
@@ -141,25 +157,27 @@ export function ToolPageLayout({ tool, children }: ToolPageLayoutProps) {
 
           {/* Supported Formats, Limitations & Privacy */}
           <section className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div className="rounded-2xl border border-[#E6DEFA] dark:border-[#2D224A] bg-[#F8F5FF] dark:bg-[#160F29] p-5 space-y-2.5">
-              <h3 className="text-sm font-bold text-[#24133D] dark:text-[#F5F2FF] flex items-center gap-2">
-                <Info className="w-4 h-4 text-[#06B6D4]" />
+            <div className="rounded-2xl rmb-glass p-5 space-y-2.5">
+              <h3 className="text-sm font-bold text-[#002420] dark:text-white flex items-center gap-2">
+                <Info className="w-4 h-4 text-[#16E6E0]" />
                 <span>Supported Formats &amp; Limitations</span>
               </h3>
-              <p className="text-xs leading-relaxed text-[#5B4B75] dark:text-[#B9ADD2]">
-                <strong className="text-[#24133D] dark:text-[#F5F2FF]">Formats:</strong> {tool.supportedFormatsText}
+              <p className="text-xs leading-relaxed text-[#1B544B] dark:text-[#D8F5EE]/85">
+                <strong className="text-[#002420] dark:text-white">Formats:</strong>{' '}
+                {tool.supportedFormatsText}
               </p>
-              <p className="text-xs leading-relaxed text-[#5B4B75] dark:text-[#B9ADD2]">
-                <strong className="text-[#24133D] dark:text-[#F5F2FF]">Limitations:</strong> {tool.limitationsText}
+              <p className="text-xs leading-relaxed text-[#1B544B] dark:text-[#D8F5EE]/85">
+                <strong className="text-[#002420] dark:text-white">Limitations:</strong>{' '}
+                {tool.limitationsText}
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#E6DEFA] dark:border-[#2D224A] bg-[#F8F5FF] dark:bg-[#160F29] p-5 space-y-2.5">
-              <h3 className="text-sm font-bold text-[#24133D] dark:text-[#F5F2FF] flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-emerald-500" />
+            <div className="rounded-2xl rmb-glass p-5 space-y-2.5">
+              <h3 className="text-sm font-bold text-[#002420] dark:text-white flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-[#00C87A] dark:text-[#00F5A0]" />
                 <span>Privacy &amp; Local Processing</span>
               </h3>
-              <p className="text-xs leading-relaxed text-[#5B4B75] dark:text-[#B9ADD2]">
+              <p className="text-xs leading-relaxed text-[#1B544B] dark:text-[#D8F5EE]/85">
                 {tool.privacyNote}
               </p>
             </div>
@@ -167,40 +185,43 @@ export function ToolPageLayout({ tool, children }: ToolPageLayoutProps) {
 
           {/* Formula & Practical Example */}
           <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <div className="lg:col-span-7 rounded-2xl border border-[#E6DEFA] dark:border-[#2D224A] bg-white dark:bg-[#1A132D] p-6">
-              <h2 className="text-lg sm:text-xl font-bold text-[#24133D] dark:text-[#F5F2FF]">
+            <div className="lg:col-span-7 rounded-3xl rmb-glass p-6">
+              <h2 className="text-lg sm:text-xl font-bold text-[#002420] dark:text-white">
                 Technical Reference &amp; Formula
               </h2>
-              <p className="mt-1 text-xs font-medium text-[#5B4B75] dark:text-[#B9ADD2]">
+              <p className="mt-1 text-xs font-medium text-[#1B544B] dark:text-[#D8F5EE]/75">
                 {tool.formulaTitle}
               </p>
-              <div className="mt-4 rounded-xl bg-[#F8F5FF] dark:bg-[#120C21] border border-[#E6DEFA] dark:border-[#2D224A] px-4 py-3 font-mono text-xs sm:text-sm font-semibold text-[#4C1D95] dark:text-[#06B6D4] overflow-x-auto">
+              <div className="mt-4 rounded-xl bg-[#E8F8F2] dark:bg-[#001816] border border-[#B8E6D7] dark:border-[#00F5A0]/25 px-4 py-3 font-mono text-xs sm:text-sm font-semibold text-[#005940] dark:text-[#16E6E0] overflow-x-auto">
                 {tool.formulaExpression}
               </div>
-              <p className="mt-4 text-sm leading-relaxed text-[#5B4B75] dark:text-[#B9ADD2]">
+              <p className="mt-4 text-sm leading-relaxed text-[#1B544B] dark:text-[#D8F5EE]/85">
                 {tool.formulaExplanation}
               </p>
             </div>
 
-            <div className="lg:col-span-5 rounded-2xl border border-[#E6DEFA] dark:border-[#2D224A] bg-white dark:bg-[#1A132D] p-6 flex flex-col justify-between">
+            <div className="lg:col-span-5 rounded-3xl rmb-glass p-6 flex flex-col justify-between">
               <div>
-                <h2 className="text-lg sm:text-xl font-bold text-[#24133D] dark:text-[#F5F2FF]">
+                <h2 className="text-lg sm:text-xl font-bold text-[#002420] dark:text-white">
                   Practical Example
                 </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#5B4B75] dark:text-[#B9ADD2]">
+                <p className="mt-2.5 text-sm leading-relaxed text-[#1B544B] dark:text-[#D8F5EE]/85">
                   {tool.practicalExample.scenario}
                 </p>
-                <ul className="mt-4 space-y-1.5 text-xs font-mono text-[#24133D] dark:text-[#E5DCF8]">
+                <ul className="mt-4 space-y-1.5 text-xs font-mono text-[#002420] dark:text-[#D8F5EE]">
                   {tool.practicalExample.inputs.map((inp) => (
-                    <li key={inp} className="bg-[#F8F5FF] dark:bg-[#120C21] rounded-lg px-3 py-2 border border-[#E6DEFA] dark:border-[#2D224A]">
+                    <li
+                      key={inp}
+                      className="bg-[#E8F8F2] dark:bg-[#001816] rounded-lg px-3 py-2 border border-[#B8E6D7] dark:border-[#00F5A0]/20"
+                    >
                       {inp}
                     </li>
                   ))}
                 </ul>
               </div>
-              <div className="mt-4 pt-4 border-t border-[#EDE6FC] dark:border-[#271D42]">
-                <p className="text-xs font-semibold text-[#7C3AED] dark:text-[#EC4899] mb-1">Result</p>
-                <p className="text-sm leading-relaxed text-[#24133D] dark:text-[#F5F2FF]">
+              <div className="mt-4 pt-4 border-t border-[#CBECE0] dark:border-white/10">
+                <p className="text-xs font-bold text-[#FF7A00] dark:text-[#FF941F] mb-1">Result</p>
+                <p className="text-sm leading-relaxed text-[#002420] dark:text-white">
                   {tool.practicalExample.outcome}
                 </p>
               </div>
@@ -208,14 +229,20 @@ export function ToolPageLayout({ tool, children }: ToolPageLayoutProps) {
           </section>
 
           {/* Key Features */}
-          <section className="rounded-2xl border border-[#E6DEFA] dark:border-[#2D224A] bg-white dark:bg-[#1A132D] p-6 sm:p-7">
-            <h2 className="text-lg sm:text-xl font-bold text-[#24133D] dark:text-[#F5F2FF] mb-4">
+          <section className="rounded-3xl rmb-glass p-6 sm:p-7">
+            <h2 className="text-lg sm:text-xl font-bold text-[#002420] dark:text-white mb-4">
               Key Features
             </h2>
             <ul className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
               {tool.keyFeatures.map((feat) => (
-                <li key={feat} className="flex items-start gap-2.5 text-sm text-[#24133D] dark:text-[#E5DCF8]">
-                  <Check className="w-4 h-4 text-[#7C3AED] dark:text-[#06B6D4] shrink-0 mt-0.5" aria-hidden="true" />
+                <li
+                  key={feat}
+                  className="flex items-start gap-2.5 text-sm text-[#002420] dark:text-[#D8F5EE]"
+                >
+                  <Check
+                    className="w-4 h-4 text-[#009E6B] dark:text-[#00F5A0] shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  />
                   <span>{feat}</span>
                 </li>
               ))}
@@ -229,40 +256,40 @@ export function ToolPageLayout({ tool, children }: ToolPageLayoutProps) {
       <AdSlot placement="tool-before-related" />
 
       {/* Related Tools */}
-      <section className="mt-14 pt-10 border-t border-[#E6DEFA] dark:border-[#261C40]">
+      <section className="mt-14 pt-10 border-t border-[#CBECE0] dark:border-[#00F5A0]/15">
         <div className="flex items-center justify-between gap-4 mb-6">
-          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#24133D] dark:text-[#F5F2FF]">
+          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#002420] dark:text-white">
             Related Music &amp; Audio Tools
           </h2>
           <Link
             to="/tools"
-            className="text-sm font-semibold text-[#7C3AED] dark:text-[#A855F7] hover:underline whitespace-nowrap"
+            className="text-sm font-bold text-[#007D58] dark:text-[#00F5A0] hover:underline whitespace-nowrap"
           >
-            All 36 tools
+            All {CATALOG_TOOLS.length} tools
           </Link>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          {relatedTools.map((rel) => (
-            <ToolCard key={rel.slug} tool={rel} compact />
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {relatedTools.map((rel, idx) => (
+            <CircularToolCard key={rel.slug} tool={rel} index={idx} layout="grid" />
           ))}
         </div>
       </section>
 
       {/* FAQs */}
-      <section className="mt-14 pt-10 border-t border-[#E6DEFA] dark:border-[#261C40]">
-        <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#24133D] dark:text-[#F5F2FF] mb-5">
+      <section className="mt-14 pt-10 border-t border-[#CBECE0] dark:border-[#00F5A0]/15">
+        <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#002420] dark:text-white mb-5">
           Frequently Asked Questions
         </h2>
         <FaqAccordion items={tool.faqs} />
       </section>
 
-      {/* Educational Content */}
-      <section className="mt-14 pt-10 border-t border-[#E6DEFA] dark:border-[#261C40]">
-        <article className="rounded-2xl border border-[#E6DEFA] dark:border-[#2D224A] bg-white dark:bg-[#1A132D] p-6 sm:p-8">
-          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#24133D] dark:text-[#F5F2FF]">
+      {/* Technical Background */}
+      <section className="mt-14 pt-10 border-t border-[#CBECE0] dark:border-[#00F5A0]/15">
+        <article className="rounded-3xl rmb-glass p-6 sm:p-8">
+          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#002420] dark:text-white">
             {tool.educationalHeading}
           </h2>
-          <div className="mt-4 space-y-4 text-sm sm:text-base leading-relaxed text-[#5B4B75] dark:text-[#B9ADD2]">
+          <div className="mt-4 space-y-4 text-sm sm:text-base leading-relaxed text-[#1B544B] dark:text-[#D8F5EE]/85">
             {tool.educationalParagraphs.map((paragraph, i) => (
               <p key={i}>{paragraph}</p>
             ))}

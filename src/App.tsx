@@ -4,6 +4,7 @@ import { ArrowLeft } from 'lucide-react';
 import { ThemeProvider } from './context/ThemeContext';
 import { CountryProvider } from './context/CountryContext';
 import { Header } from './components/Header';
+import { BottomNav } from './components/BottomNav';
 import { Footer } from './components/Footer';
 import { MonetagScripts } from './components/MonetagScripts';
 import { HilltopAdsScript } from './components/HilltopAdsScript';
@@ -12,7 +13,9 @@ import { AllToolsPage } from './pages/AllToolsPage';
 import { CategoriesPage } from './pages/CategoriesPage';
 import { CategoryDetailPage } from './pages/CategoryDetailPage';
 import { ToolDetailPage } from './pages/ToolDetailPage';
+import { CountriesPage } from './pages/CountriesPage';
 import { CountryPage } from './pages/CountryPage';
+import { SavedToolsPage } from './pages/SavedToolsPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import {
@@ -21,6 +24,7 @@ import {
   PrivacyPolicyPage,
   TermsPage,
 } from './pages/LegalPages';
+import { CATALOG_TOOLS } from './data/tools';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -33,25 +37,24 @@ function ScrollToTop() {
 function NotFoundPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-24 text-center">
-      <p className="font-mono text-sm font-bold text-[#7C3AED] dark:text-[#C084FC]">404</p>
-      <h1 className="mt-2 text-3xl font-extrabold text-[#24133D] dark:text-[#F5F2FF]">
+      <p className="font-mono text-sm font-bold text-[#007D58] dark:text-[#00F5A0]">404</p>
+      <h1 className="mt-2 text-3xl font-extrabold text-[#002420] dark:text-white">
         Page not found
       </h1>
-      <p className="mt-3 text-sm sm:text-base text-[#52406E] dark:text-[#B9ADD2]">
-        The page you requested could not be found on RajMusicBox. Explore our 36 music &amp; audio
-        tools or return home.
+      <p className="mt-3 text-sm sm:text-base text-[#1B544B] dark:text-[#D8F5EE]/85">
+        The page you requested could not be found on RajMusicBox. Explore our {CATALOG_TOOLS.length} music &amp; audio tools or return home.
       </p>
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#7C3AED] text-white text-sm font-semibold hover:bg-[#6D28D9] transition-colors"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#00F5A0] to-[#00C86B] text-[#00241A] text-sm font-bold hover:brightness-110 transition-all"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Home</span>
         </Link>
         <Link
           to="/tools"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[#DDD2FA] dark:border-[#342657] bg-white dark:bg-[#1A132D] text-sm font-semibold text-[#24133D] dark:text-[#F5F2FF] hover:border-[#7C3AED] transition-colors"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full rmb-glass text-sm font-bold text-[#002420] dark:text-white hover:border-[#00F5A0] transition-colors"
         >
           Explore All Tools
         </Link>
@@ -68,9 +71,9 @@ export default function App() {
           <ScrollToTop />
           <MonetagScripts />
           <HilltopAdsScript />
-          <div className="min-h-screen flex flex-col bg-[#F8F5FF] text-[#24133D] dark:bg-[#100B1D] dark:text-[#F5F2FF] transition-colors duration-200">
+          <div className="min-h-screen flex flex-col bg-[#EDFAF5] text-[#002420] dark:bg-[#001E1B] dark:text-white transition-colors duration-200">
             <Header />
-            <main className="flex-1">
+            <main className="flex-1 pb-24 md:pb-0">
               <Routes>
                 <Route path="/" element={<HomePage />} />
                 <Route path="/tools" element={<AllToolsPage />} />
@@ -81,8 +84,12 @@ export default function App() {
                 <Route path="/categories/" element={<CategoriesPage />} />
                 <Route path="/categories/:slug" element={<CategoryDetailPage />} />
                 <Route path="/categories/:slug/" element={<CategoryDetailPage />} />
+                <Route path="/countries" element={<CountriesPage />} />
+                <Route path="/countries/" element={<CountriesPage />} />
                 <Route path="/country/:code" element={<CountryPage />} />
                 <Route path="/country/:code/" element={<CountryPage />} />
+                <Route path="/saved" element={<SavedToolsPage />} />
+                <Route path="/saved/" element={<SavedToolsPage />} />
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="/about/" element={<AboutPage />} />
                 <Route path="/contact" element={<ContactPage />} />
@@ -99,6 +106,7 @@ export default function App() {
               </Routes>
             </main>
             <Footer />
+            <BottomNav />
           </div>
         </BrowserRouter>
       </CountryProvider>

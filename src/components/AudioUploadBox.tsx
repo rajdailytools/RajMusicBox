@@ -90,12 +90,12 @@ export function AudioUploadBox({
           }
         }}
         aria-label="Upload audio file"
-        className={`group cursor-pointer rounded-2xl border-2 border-dashed transition-colors text-center ${
+        className={`group cursor-pointer rounded-2xl border-2 border-dashed transition-all text-center ${
           compact ? 'p-5' : 'p-7 sm:p-9'
         } ${
           dragging
-            ? 'border-[#7C3AED] bg-[#7C3AED]/[0.08] dark:border-[#A855F7] dark:bg-[#A855F7]/15'
-            : 'border-[#D8CCF5] dark:border-[#392B5E] bg-[#F8F5FF]/70 dark:bg-[#140E24] hover:border-[#7C3AED] dark:hover:border-[#A855F7]'
+            ? 'border-[#00F5A0] bg-[#00F5A0]/[0.12] dark:bg-[#00F5A0]/15'
+            : 'border-[#00A66C]/35 dark:border-[#00F5A0]/40 bg-[#F2FBF7] dark:bg-[#001A17] hover:border-[#00A66C] dark:hover:border-[#00F5A0]'
         }`}
       >
         <input
@@ -109,47 +109,47 @@ export function AudioUploadBox({
             e.target.value = '';
           }}
         />
-        <div className="w-12 h-12 mx-auto rounded-2xl bg-[#7C3AED]/10 dark:bg-[#A855F7]/20 text-[#7C3AED] dark:text-[#A855F7] flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
+        <div className="w-12 h-12 mx-auto rounded-full bg-[#00A66C]/15 dark:bg-[#00F5A0]/15 border border-[#00A66C]/30 dark:border-[#00F5A0]/45 text-[#008C5C] dark:text-[#00F5A0] flex items-center justify-center mb-3 group-hover:scale-105 transition-transform shadow-[0_0_20px_-6px_rgba(0,245,160,0.45)]">
           <Upload className="w-5 h-5" aria-hidden="true" />
         </div>
-        <p className="text-sm sm:text-base font-bold text-[#24133D] dark:text-[#F5F2FF]">
+        <p className="text-sm sm:text-base font-bold text-[#002420] dark:text-white">
           {multiple
             ? 'Drop audio files here or click to browse'
             : selectedFile
               ? 'Drop another audio file to replace'
               : 'Drop an audio file here or click to browse'}
         </p>
-        <p className="mt-1.5 text-xs text-[#5B4B75] dark:text-[#B9ADD2]">
+        <p className="mt-1.5 text-xs text-[#1B544B] dark:text-[#D8F5EE]">
           {supportedLabel} · Max {formatBytes(maxBytes)}
         </p>
-        <p className="mt-1 text-[11px] font-medium text-[#4C1D95] dark:text-[#06B6D4]">
+        <p className="mt-1 text-[11px] font-medium text-[#008C5C] dark:text-[#16E6E0]">
           Processed locally in your browser — your audio never leaves this device.
         </p>
       </div>
 
       {isLoading && (
-        <div className="rounded-xl border border-[#E6DEFA] dark:border-[#2D224A] bg-white dark:bg-[#1A132D] px-4 py-3 flex items-center gap-3 text-sm text-[#24133D] dark:text-[#F5F2FF]">
-          <span className="w-4 h-4 rounded-full border-2 border-[#7C3AED] border-t-transparent animate-spin shrink-0" />
+        <div className="rounded-xl border border-[#00A66C]/25 dark:border-[#00F5A0]/35 bg-white dark:bg-[#00231F] px-4 py-3 flex items-center gap-3 text-sm text-[#002420] dark:text-white">
+          <span className="w-4 h-4 rounded-full border-2 border-[#00F5A0] border-t-transparent animate-spin shrink-0" />
           <span>{progressText || 'Decoding audio locally in your browser...'}</span>
         </div>
       )}
 
       {selectedFile && !multiple && (
-        <div className="rounded-xl border border-[#E6DEFA] dark:border-[#2D224A] bg-white dark:bg-[#1A132D] px-4 py-3 flex items-center justify-between gap-3">
+        <div className="rounded-xl border border-[#00A66C]/25 dark:border-[#00F5A0]/35 bg-white dark:bg-[#00231F] px-4 py-3 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <FileAudio className="w-5 h-5 text-[#7C3AED] dark:text-[#A855F7] shrink-0" aria-hidden="true" />
+            <FileAudio className="w-5 h-5 text-[#008C5C] dark:text-[#00F5A0] shrink-0" aria-hidden="true" />
             <div className="min-w-0">
-              <p className="text-sm font-semibold text-[#24133D] dark:text-[#F5F2FF] truncate">
+              <p className="text-sm font-semibold text-[#002420] dark:text-white truncate">
                 {selectedFile.name}
               </p>
-              <p className="text-xs font-mono text-[#5B4B75] dark:text-[#B9ADD2]">
+              <p className="text-xs font-mono text-[#1B544B] dark:text-[#D8F5EE]">
                 {formatBytes(selectedFile.size)} · {selectedFile.type || 'audio'}
               </p>
             </div>
           </div>
           <div className="flex items-center gap-2 shrink-0">
             {!isLoading && !displayError && (
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" aria-label="File loaded" />
+              <CheckCircle2 className="w-4 h-4 text-[#00A66C] dark:text-[#00F5A0]" aria-label="File loaded" />
             )}
             {onClear && (
               <button
@@ -159,7 +159,7 @@ export function AudioUploadBox({
                   onClear();
                 }}
                 aria-label="Remove selected file"
-                className="p-1.5 rounded-lg text-[#5B4B75] hover:text-red-600 dark:text-[#B9ADD2] dark:hover:text-red-400 transition-colors"
+                className="p-1.5 rounded-lg text-[#1B544B] hover:text-red-500 dark:text-[#D8F5EE] dark:hover:text-red-400 transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -171,7 +171,7 @@ export function AudioUploadBox({
       {displayError && (
         <div
           role="alert"
-          className="rounded-xl border border-red-300 dark:border-red-900/60 bg-red-50 dark:bg-red-950/30 px-4 py-3 flex items-start gap-2.5 text-sm text-red-800 dark:text-red-200"
+          className="rounded-xl border border-red-300 dark:border-red-800/70 bg-red-50 dark:bg-red-950/40 px-4 py-3 flex items-start gap-2.5 text-sm text-red-800 dark:text-red-200"
         >
           <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
           <span>{displayError}</span>

@@ -5,24 +5,48 @@
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* RajMusicBox Official Brand Palette */
-  --color-midnight-purple: #4C1D95;
-  --color-electric-violet: #7C3AED;
-  --color-neon-purple: #A855F7;
-  --color-electric-cyan: #06B6D4;
-  --color-music-pink: #EC4899;
+  /* RajMusicBox Final Approved Emerald Neon Palette */
+  --color-emerald-deep: #001E1B;
+  --color-emerald-midnight: #002B25;
+  --color-emerald-teal: #003B35;
+  --color-neon-emerald: #00F5A0;
+  --color-electric-green: #00D978;
+  --color-neon-cyan: #16E6E0;
+  --color-electric-orange: #FF941F;
+  --color-neon-pink: #F000B8;
+  --color-neon-purple: #A12BFF;
+  --color-mint-text: #D8F5EE;
+  --color-mint-surface: #EDFAF5;
+}
 
-  --color-brand-primary: #7C3AED;
-  --color-brand-secondary: #4C1D95;
-  --color-brand-accent: #A855F7;
-  --color-surface-light: #F8F5FF;
-  --color-surface-dark: #100B1D;
-  --color-card-light: #FFFFFF;
-  --color-card-dark: #1A132D;
-  --color-border-light: #E6DEFA;
-  --color-border-dark: #2D224A;
-  --color-ink-main: #24133D;
-  --color-ink-secondary: #5B4B75;
+:root {
+  --rmb-bg: #EDFAF5;
+  --rmb-surface: #FFFFFF;
+  --rmb-surface-2: #E2F6EE;
+  --rmb-border: rgba(0, 122, 85, 0.22);
+  --rmb-ink: #002420;
+  --rmb-ink-muted: #1B544B;
+  --rmb-emerald: #00A66C;
+  --rmb-emerald-bright: #00C97E;
+  --rmb-cyan: #009EA3;
+  --rmb-orange: #E07200;
+  --rmb-pink: #C90098;
+  --rmb-purple: #7B1FD4;
+}
+
+.dark {
+  --rmb-bg: #001E1B;
+  --rmb-surface: #002B25;
+  --rmb-surface-2: #003B35;
+  --rmb-border: rgba(0, 245, 160, 0.28);
+  --rmb-ink: #FFFFFF;
+  --rmb-ink-muted: #D8F5EE;
+  --rmb-emerald: #00F5A0;
+  --rmb-emerald-bright: #00D978;
+  --rmb-cyan: #16E6E0;
+  --rmb-orange: #FF941F;
+  --rmb-pink: #F000B8;
+  --rmb-purple: #A12BFF;
 }
 
 @layer base {
@@ -35,14 +59,25 @@
   body {
     overflow-x: clip;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-    background-color: #F8F5FF;
-    color: #24133D;
+    background-color: var(--rmb-bg);
+    color: var(--rmb-ink);
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(0, 217, 120, 0.14), transparent 65%),
+      radial-gradient(ellipse 50% 40% at 92% 18%, rgba(22, 230, 224, 0.08), transparent 65%),
+      radial-gradient(ellipse 45% 40% at 8% 35%, rgba(240, 0, 184, 0.05), transparent 65%);
+    background-attachment: fixed;
   }
 
   .dark body {
-    background-color: #100B1D;
-    color: #F5F2FF;
+    background-color: #001E1B;
+    color: #FFFFFF;
     letter-spacing: 0.005em;
+    background-image:
+      radial-gradient(ellipse 75% 45% at 50% -5%, rgba(0, 245, 160, 0.18), transparent 62%),
+      radial-gradient(ellipse 50% 35% at 88% 12%, rgba(22, 230, 224, 0.12), transparent 60%),
+      radial-gradient(ellipse 45% 35% at 10% 24%, rgba(240, 0, 184, 0.10), transparent 60%),
+      radial-gradient(ellipse 60% 45% at 50% 95%, rgba(0, 59, 53, 0.65), transparent 70%);
+    background-attachment: fixed;
   }
 
   h1, h2, h3 {
@@ -50,7 +85,7 @@
   }
 
   button, a, input, select, textarea {
-    outline-color: #7C3AED;
+    outline-color: #00F5A0;
   }
 }
 
@@ -59,40 +94,220 @@
 }
 
 input[type="range"] {
-  accent-color: #7C3AED;
+  accent-color: #00A66C;
 }
 
 .dark input[type="range"] {
-  accent-color: #A855F7;
+  accent-color: #00F5A0;
 }
 
+/* Glassmorphism surfaces */
+.rmb-glass {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(0, 130, 90, 0.18);
+  box-shadow: 0 10px 30px -12px rgba(0, 43, 37, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.dark .rmb-glass {
+  background: linear-gradient(155deg, rgba(0, 59, 53, 0.62) 0%, rgba(0, 29, 26, 0.82) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 245, 160, 0.28);
+  box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(216, 245, 238, 0.16);
+}
+
+.rmb-header-pill {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(0, 166, 108, 0.45);
+  box-shadow: 0 8px 28px -10px rgba(0, 43, 37, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.dark .rmb-header-pill {
+  background: linear-gradient(180deg, rgba(0, 59, 53, 0.88) 0%, rgba(0, 26, 23, 0.92) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1.5px solid rgba(0, 245, 160, 0.55);
+  box-shadow:
+    0 0 22px -6px rgba(0, 245, 160, 0.42),
+    0 10px 30px -10px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(216, 245, 238, 0.28);
+}
+
+/* Neon card accents */
+.rmb-card-emerald {
+  border-color: rgba(0, 166, 108, 0.35);
+}
+.dark .rmb-card-emerald {
+  border-color: rgba(0, 245, 160, 0.42);
+  box-shadow: 0 0 24px -10px rgba(0, 245, 160, 0.32), 0 16px 32px -18px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(0, 245, 160, 0.22);
+}
+
+.rmb-card-orange {
+  border-color: rgba(224, 114, 0, 0.35);
+}
+.dark .rmb-card-orange {
+  border-color: rgba(255, 148, 31, 0.48);
+  box-shadow: 0 0 24px -10px rgba(255, 148, 31, 0.30), 0 16px 32px -18px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 148, 31, 0.22);
+}
+
+.rmb-card-pink {
+  border-color: rgba(201, 0, 152, 0.32);
+}
+.dark .rmb-card-pink {
+  border-color: rgba(240, 0, 184, 0.46);
+  box-shadow: 0 0 24px -10px rgba(240, 0, 184, 0.32), 0 16px 32px -18px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(240, 0, 184, 0.22);
+}
+
+.rmb-card-cyan {
+  border-color: rgba(0, 158, 163, 0.35);
+}
+.dark .rmb-card-cyan {
+  border-color: rgba(22, 230, 224, 0.46);
+  box-shadow: 0 0 24px -10px rgba(22, 230, 224, 0.30), 0 16px 32px -18px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(22, 230, 224, 0.22);
+}
+
+.rmb-card-purple {
+  border-color: rgba(123, 31, 212, 0.32);
+}
+.dark .rmb-card-purple {
+  border-color: rgba(161, 43, 255, 0.48);
+  box-shadow: 0 0 24px -10px rgba(161, 43, 255, 0.30), 0 16px 32px -18px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(161, 43, 255, 0.22);
+}
+
+/* 3D Animations */
 @keyframes wavePulse {
   0%, 100% {
-    transform: scaleY(0.42);
+    transform: scaleY(0.35);
   }
   50% {
     transform: scaleY(1);
   }
 }
 
-.animate-wave-bar {
-  transform-origin: bottom;
-  animation: wavePulse 2.4s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-wave-bar {
-    animation: none !important;
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(1deg);
   }
 }
 
-/* Subtle acoustic wave backdrop pattern */
+@keyframes floatCubeA {
+  0%, 100% {
+    transform: translateY(0px) rotate(-6deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+}
+
+@keyframes floatCubeB {
+  0%, 100% {
+    transform: translateY(0px) rotate(7deg);
+  }
+  50% {
+    transform: translateY(9px) rotate(-2deg);
+  }
+}
+
+@keyframes ringGlow {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.035);
+  }
+}
+
+@keyframes particleDrift {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(-14px) translateX(5px);
+    opacity: 0.9;
+  }
+}
+
+@keyframes marqueeSlow {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-wave-bar {
+  transform-origin: bottom;
+  animation: wavePulse 1.8s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.2s ease-in-out infinite;
+}
+
+.animate-float-cube-a {
+  animation: floatCubeA 4.6s ease-in-out infinite;
+}
+
+.animate-float-cube-b {
+  animation: floatCubeB 5.4s ease-in-out infinite;
+}
+
+.animate-ring-glow {
+  animation: ringGlow 3.6s ease-in-out infinite;
+}
+
+.animate-particle {
+  animation: particleDrift 6.2s ease-in-out infinite;
+}
+
+.rmb-card-tilt {
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms ease, border-color 200ms ease;
+}
+.rmb-card-tilt:hover {
+  transform: translateY(-4px) scale(1.012);
+}
+
+/* Smooth scrollbar hiding for horizontal touch carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle emerald dot pattern */
 .bg-audio-grid {
-  background-image: radial-gradient(circle at 1px 1px, rgba(124, 58, 237, 0.09) 1px, transparent 0);
+  background-image: radial-gradient(circle at 1px 1px, rgba(0, 166, 108, 0.08) 1px, transparent 0);
   background-size: 28px 28px;
 }
 
 .dark .bg-audio-grid {
-  background-image: radial-gradient(circle at 1px 1px, rgba(168, 85, 247, 0.14) 1px, transparent 0);
+  background-image: radial-gradient(circle at 1px 1px, rgba(0, 245, 160, 0.11) 1px, transparent 0);
   background-size: 28px 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-wave-bar,
+  .animate-float-slow,
+  .animate-float-cube-a,
+  .animate-float-cube-b,
+  .animate-ring-glow,
+  .animate-particle {
+    animation: none !important;
+  }
+  .rmb-card-tilt:hover {
+    transform: none !important;
+  }
 }

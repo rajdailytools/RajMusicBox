@@ -16,6 +16,7 @@ function isEligiblePublicRoute(pathname: string): boolean {
   if (pathname === '/') return true;
   if (pathname === '/tools' || pathname.startsWith('/tools/')) return true;
   if (pathname === '/categories' || pathname.startsWith('/categories/')) return true;
+  if (pathname === '/countries' || pathname.startsWith('/countries/')) return true;
   if (pathname.startsWith('/country/')) return true;
   if (pathname === '/about' || pathname === '/contact') return true;
   return false;

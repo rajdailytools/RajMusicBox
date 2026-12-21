@@ -39,15 +39,19 @@
       rel="stylesheet"
     />
 
-    <!-- Prevent flash of wrong theme -->
+    <!-- Prevent flash of wrong theme (default: approved Dark Emerald Neon) -->
     <script>
       (function () {
         try {
           var saved = localStorage.getItem('rajmusicbox-theme');
-          if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          if (saved !== 'light') {
             document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
           }
-        } catch (e) {}
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
       })();
     </script>
 
@@ -68,7 +72,7 @@
               "@type": "Organization",
               "name": "RajToolBox Network"
             },
-            "description": "Create Music. Edit Audio. Sound Better. Free online music, audio editing, analysis, theory, recording, and productivity tools."
+            "description": "Audio & Editing Tools. Convert, Edit, Cut, Merge, Enhance and Manage Your Audio Files directly in your browser."
           },
           {
             "@type": "WebSite",
@@ -85,7 +89,7 @@
       }
     </script>
   </head>
-  <body class="bg-[#F8F5FF] text-[#24133D] dark:bg-[#100B1D] dark:text-[#F5F2FF] antialiased selection:bg-[#7C3AED]/20 selection:text-[#4C1D95] dark:selection:bg-[#A855F7]/25 dark:selection:text-[#EDE9FE]">
+  <body class="bg-[#EDFAF5] text-[#002420] dark:bg-[#001E1B] dark:text-white antialiased selection:bg-[#00F5A0]/25 selection:text-[#002420] dark:selection:bg-[#00F5A0]/30 dark:selection:text-white">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

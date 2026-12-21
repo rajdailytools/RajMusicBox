@@ -1183,3 +1183,343 @@ export function playGuitarStringTone(freq: number, durationSec = 2.0): void {
 
   window.setTimeout(() => ctx.close().catch(() => {}), (durationSec + 0.25) * 1000);
 }
+
+/** Reverses PCM sample order across every channel in an AudioBuffer. */
+export function reverseAudioBuffer(buffer: AudioBuffer): AudioBuffer {
+  const out = createAudioBuffer(buffer.numberOfChannels, buffer.length, buffer.sampleRate);
+  for (let ch = 0; ch < buffer.numberOfChannels; ch++) {
+    const src = buffer.getChannelData(ch);
+    const dst = out.getChannelData(ch);
+    const len = src.length;
+    for (let i = 0; i < len; i++) {
+      dst[i] = src[len - 1 - i];
+    }
+  }
+  return out;
+}
+
+/** Applies peak or RMS normalization with a peak safety ceiling. */
+export function normalizeAudioBuffer(
+  buffer: AudioBuffer,
+  mode: 'peak' | 'rms',
+  targetDb = -1
+): { buffer: AudioBuffer; appliedGainDb: number; beforePeakDb: number; afterPeakDb: number; beforeRmsDb: number; afterRmsDb: number } {
+  const before = measurePeakAndRms(buffer);
+  const targetLinear = Math.pow(10, targetDb / 20);
+  let gain = 1;
+
+  if (mode === 'peak') {
+    gain = before.peakLinear > 1e-6 ? targetLinear / before.peakLinear : 1;
+  } else {
+    gain = before.rmsLinear > 1e-6 ? targetLinear / before.rmsLinear : 1;
+    // Clamp ceiling at -0.1 dBFS so RMS normalization doesn't hard-clip peaks
+    const maxSafeGain = before.peakLinear > 1e-6 ? Math.pow(10, -0.1 / 20) / before.peakLinear : gain;
+    if (gain > maxSafeGain) gain = maxSafeGain;
+  }
+
+  const out = createAudioBuffer(buffer.numberOfChannels, buffer.length, buffer.sampleRate);
+  for (let ch = 0; ch < buffer.numberOfChannels; ch++) {
+    const src = buffer.getChannelData(ch);
+    const dst = out.getChannelData(ch);
+    for (let i = 0; i < src.length; i++) {
+      const sample = src[i] * gain;
+      dst[i] = sample > 1 ? 1 : sample < -1 ? -1 : sample;
+    }
+  }
+
+  const after = measurePeakAndRms(out);
+  return {
+    buffer: out,
+    appliedGainDb: 20 * Math.log10(Math.max(gain, 1e-6)),
+    beforePeakDb: before.peakDb,
+    afterPeakDb: after.peakDb,
+    beforeRmsDb: before.rmsDb,
+    afterRmsDb: after.rmsDb,
+  };
+}
+
+export type FadeCurve = 'linear' | 'exponential' | 'sine';
+
+/** Applies real fade-in and fade-out envelopes to an AudioBuffer. */
+export function applyFadeBuffer(
+  buffer: AudioBuffer,
+  fadeInSec: number,
+  fadeOutSec: number,
+  curve: FadeCurve = 'sine'
+): AudioBuffer {
+  const out = createAudioBuffer(buffer.numberOfChannels, buffer.length, buffer.sampleRate);
+  const total = buffer.length;
+  const inSamples = Math.min(total, Math.max(0, Math.round(fadeInSec * buffer.sampleRate)));
+  const outSamples = Math.min(total, Math.max(0, Math.round(fadeOutSec * buffer.sampleRate)));
+
+  const shape = (t: number): number => {
+    const x = Math.max(0, Math.min(1, t));
+    if (curve === 'exponential') return x * x;
+    if (curve === 'sine') return Math.sin((x * Math.PI) / 2);
+    return x;
+  };
+
+  for (let ch = 0; ch < buffer.numberOfChannels; ch++) {
+    const src = buffer.getChannelData(ch);
+    const dst = out.getChannelData(ch);
+    for (let i = 0; i < total; i++) {
+      let env = 1;
+      if (inSamples > 0 && i < inSamples) {
+        env *= shape(i / inSamples);
+      }
+      if (outSamples > 0 && i >= total - outSamples) {
+        env *= shape((total - 1 - i) / outSamples);
+      }
+      dst[i] = src[i] * env;
+    }
+  }
+  return out;
+}
+
+/** Removes silent regions longer than minSilenceSec below thresholdDb while keeping padding. */
+export function removeSilencesBuffer(
+  buffer: AudioBuffer,
+  thresholdDb = -40,
+  minSilenceSec = 0.4,
+  paddingSec = 0.08
+): { buffer: AudioBuffer; removedSegments: number; removedSec: number } {
+  const silences = detectSilences(buffer, thresholdDb, minSilenceSec);
+  if (silences.length === 0) {
+    return { buffer, removedSegments: 0, removedSec: 0 };
+  }
+
+  const totalDur = buffer.duration;
+  const keepRanges: { start: number; end: number }[] = [];
+  let cursor = 0;
+
+  for (const s of silences) {
+    const cutStart = Math.min(totalDur, s.startSec + paddingSec);
+    const cutEnd = Math.max(cutStart, s.endSec - paddingSec);
+    if (cutEnd - cutStart < 0.05) continue;
+    if (cutStart > cursor) {
+      keepRanges.push({ start: cursor, end: cutStart });
+    }
+    cursor = cutEnd;
+  }
+  if (cursor < totalDur) {
+    keepRanges.push({ start: cursor, end: totalDur });
+  }
+
+  if (keepRanges.length === 0) {
+    return { buffer, removedSegments: 0, removedSec: 0 };
+  }
+
+  const sr = buffer.sampleRate;
+  const totalOutSamples = keepRanges.reduce(
+    (sum, r) => sum + Math.max(0, Math.round((r.end - r.start) * sr)),
+    0
+  );
+  if (totalOutSamples <= 0) {
+    return { buffer, removedSegments: 0, removedSec: 0 };
+  }
+
+  const out = createAudioBuffer(buffer.numberOfChannels, totalOutSamples, sr);
+  const crossfade = Math.min(128, Math.floor(sr * 0.004));
+
+  for (let ch = 0; ch < buffer.numberOfChannels; ch++) {
+    const src = buffer.getChannelData(ch);
+    const dst = out.getChannelData(ch);
+    let offset = 0;
+    for (const r of keepRanges) {
+      const sIdx = Math.max(0, Math.min(buffer.length, Math.round(r.start * sr)));
+      const eIdx = Math.max(sIdx, Math.min(buffer.length, Math.round(r.end * sr)));
+      const len = eIdx - sIdx;
+      for (let i = 0; i < len && offset + i < dst.length; i++) {
+        let sample = src[sIdx + i];
+        if (i < crossfade) sample *= i / crossfade;
+        if (i > len - crossfade) sample *= (len - i) / crossfade;
+        dst[offset + i] = sample;
+      }
+      offset += len;
+    }
+  }
+
+  return {
+    buffer: out,
+    removedSegments: silences.length,
+    removedSec: Math.max(0, totalDur - out.duration),
+  };
+}
+
+/** Shifts pitch via resampling (varispeed mode changes pitch + tempo accurately with zero robotic artifacts). */
+export async function shiftPitchVarispeedBuffer(
+  buffer: AudioBuffer,
+  semitones: number
+): Promise<AudioBuffer> {
+  const ratio = Math.pow(2, semitones / 12);
+  return changeSpeedBuffer(buffer, ratio);
+}
+
+export interface AudioMetadataReport {
+  fileName: string;
+  fileSizeBytes: number;
+  mimeType: string;
+  extension: string;
+  formatLabel: string;
+  codecHint: string;
+  durationSec: number | null;
+  sampleRate: number | null;
+  channels: number | null;
+  estimatedBitrateKbps: number | null;
+  tags: {
+    title?: string;
+    artist?: string;
+    album?: string;
+    year?: string;
+    genre?: string;
+    comment?: string;
+    encoder?: string;
+    track?: string;
+  };
+  tagFormat: string;
+}
+
+function readSynchsafe(view: DataView, offset: number): number {
+  return (
+    ((view.getUint8(offset) & 0x7f) << 21) |
+    ((view.getUint8(offset + 1) & 0x7f) << 14) |
+    ((view.getUint8(offset + 2) & 0x7f) << 7) |
+    (view.getUint8(offset + 3) & 0x7f)
+  );
+}
+
+function decodeId3Text(bytes: Uint8Array): string {
+  if (bytes.length === 0) return '';
+  const enc = bytes[0];
+  const payload = bytes.slice(1);
+  try {
+    if (enc === 1 || enc === 2) {
+      return new TextDecoder(enc === 1 ? 'utf-16' : 'utf-16be').decode(payload).replace(/\0+$/g, '').trim();
+    }
+    if (enc === 3) {
+      return new TextDecoder('utf-8').decode(payload).replace(/\0+$/g, '').trim();
+    }
+    return new TextDecoder('iso-8859-1').decode(payload).replace(/\0+$/g, '').trim();
+  } catch {
+    return '';
+  }
+}
+
+/** Parses real client-side audio headers and ID3/RIFF metadata tags without uploading files. */
+export async function parseAudioMetadata(file: File): Promise<AudioMetadataReport> {
+  const container = await inspectAudioContainer(file);
+  const headBytes = await file.slice(0, Math.min(file.size, 256 * 1024)).arrayBuffer();
+  const view = new DataView(headBytes);
+  const u8 = new Uint8Array(headBytes);
+  const tags: AudioMetadataReport['tags'] = {};
+  let tagFormat = 'None detected in file header';
+
+  const ascii = (start: number, len: number) =>
+    String.fromCharCode(...u8.slice(start, Math.min(u8.length, start + len)));
+
+  // ID3v2 parser (MP3)
+  if (u8.length > 10 && ascii(0, 3) === 'ID3') {
+    const ver = view.getUint8(3);
+    const size = Math.min(readSynchsafe(view, 6), u8.length - 10);
+    tagFormat = `ID3v2.${ver}`;
+    let pos = 10;
+    while (pos + 10 <= 10 + size) {
+      const frameId = ascii(pos, 4);
+      if (!/^[A-Z0-9]{4}$/.test(frameId)) break;
+      const frameSize = ver === 4 ? readSynchsafe(view, pos + 4) : view.getUint32(pos + 4, false);
+      if (frameSize <= 0 || pos + 10 + frameSize > u8.length) break;
+      const frameBytes = u8.slice(pos + 10, pos + 10 + frameSize);
+      const val = decodeId3Text(frameBytes);
+      if (val) {
+        if (frameId === 'TIT2') tags.title = val;
+        else if (frameId === 'TPE1') tags.artist = val;
+        else if (frameId === 'TALB') tags.album = val;
+        else if (frameId === 'TYER' || frameId === 'TDRC') tags.year = val;
+        else if (frameId === 'TCON') tags.genre = val;
+        else if (frameId === 'TRCK') tags.track = val;
+        else if (frameId === 'TENC' || frameId === 'TSSE') tags.encoder = val;
+        else if (frameId === 'COMM' && !tags.comment) tags.comment = val.slice(3).trim();
+      }
+      pos += 10 + frameSize;
+    }
+  }
+
+  // ID3v1 fallback at tail of MP3
+  if (!tags.title && file.size >= 128) {
+    const tailBuf = await file.slice(file.size - 128, file.size).arrayBuffer();
+    const tail = new Uint8Array(tailBuf);
+    const tailStr = (s: number, l: number) =>
+      new TextDecoder('iso-8859-1').decode(tail.slice(s, s + l)).replace(/\0+$/g, '').trim();
+    if (tailStr(0, 3) === 'TAG') {
+      tagFormat = tagFormat.startsWith('ID3v2') ? `${tagFormat} + ID3v1` : 'ID3v1';
+      tags.title = tags.title || tailStr(3, 30) || undefined;
+      tags.artist = tags.artist || tailStr(33, 30) || undefined;
+      tags.album = tags.album || tailStr(63, 30) || undefined;
+      tags.year = tags.year || tailStr(93, 4) || undefined;
+      tags.comment = tags.comment || tailStr(97, 30) || undefined;
+    }
+  }
+
+  // WAV LIST/INFO chunk parser
+  if (u8.length > 12 && ascii(0, 4) === 'RIFF' && ascii(8, 4) === 'WAVE') {
+    tagFormat = 'RIFF / WAVE';
+    let pos = 12;
+    while (pos + 8 <= u8.length) {
+      const chunkId = ascii(pos, 4);
+      const chunkSize = view.getUint32(pos + 4, true);
+      if (chunkId === 'LIST' && pos + 12 <= u8.length && ascii(pos + 8, 4) === 'INFO') {
+        tagFormat = 'RIFF / WAVE (LIST INFO)';
+        let sub = pos + 12;
+        const end = Math.min(u8.length, pos + 8 + chunkSize);
+        while (sub + 8 <= end) {
+          const id = ascii(sub, 4);
+          const sz = view.getUint32(sub + 4, true);
+          const val = new TextDecoder('utf-8').decode(u8.slice(sub + 8, Math.min(end, sub + 8 + sz))).replace(/\0+$/g, '').trim();
+          if (id === 'INAM') tags.title = val;
+          else if (id === 'IART') tags.artist = val;
+          else if (id === 'IPRD') tags.album = val;
+          else if (id === 'ICRD') tags.year = val;
+          else if (id === 'IGNR') tags.genre = val;
+          else if (id === 'ISFT') tags.encoder = val;
+          else if (id === 'ICMT') tags.comment = val;
+          sub += 8 + sz + (sz % 2);
+        }
+      }
+      if (chunkSize <= 0 || pos + 8 + chunkSize > u8.length) break;
+      pos += 8 + chunkSize + (chunkSize % 2);
+    }
+  }
+
+  // Decode duration/sampleRate/channels when browser supports codec
+  let durationSec: number | null = null;
+  let sampleRate: number | null = null;
+  let channels: number | null = null;
+  let estimatedBitrateKbps: number | null = null;
+  try {
+    const decoded = await decodeAudioFile(file);
+    durationSec = decoded.duration;
+    sampleRate = decoded.sampleRate;
+    channels = decoded.numberOfChannels;
+    if (decoded.duration > 0) {
+      estimatedBitrateKbps = Math.round((file.size * 8) / decoded.duration / 1000);
+    }
+  } catch {
+    // Keep container/tag metadata even if browser cannot decode audio stream
+  }
+
+  return {
+    fileName: file.name,
+    fileSizeBytes: file.size,
+    mimeType: file.type || 'Unknown',
+    extension: container.extension,
+    formatLabel: container.detectedFormat,
+    codecHint: container.notes,
+    durationSec,
+    sampleRate,
+    channels,
+    estimatedBitrateKbps,
+    tags,
+    tagFormat,
+  };
+}
+

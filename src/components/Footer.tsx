@@ -3,10 +3,11 @@ import { Link } from 'react-router-dom';
 import { BrandLogo } from './BrandLogo';
 import { CATEGORIES } from '../data/categories';
 import { COUNTRIES } from '../data/countries';
+import { CATALOG_TOOLS } from '../data/tools';
 
 export function Footer() {
   return (
-    <footer className="border-t border-[#E6DEFA] dark:border-[#261C40] bg-white dark:bg-[#140E24] mt-20">
+    <footer className="border-t border-[#CBECE0] dark:border-[#00F5A0]/18 bg-[#E4F7F0] dark:bg-[#001614] mt-20 pb-24 md:pb-0">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
           {/* Brand Column */}
@@ -14,56 +15,61 @@ export function Footer() {
             <Link to="/" aria-label="RajMusicBox Home" className="inline-flex">
               <BrandLogo size="md" />
             </Link>
-            <p className="text-sm font-semibold text-[#4C1D95] dark:text-[#06B6D4]">
+            <p className="text-sm font-bold text-[#007D58] dark:text-[#00F5A0]">
               Create Music. Edit Audio. Sound Better.
             </p>
-            <p className="text-sm leading-relaxed text-[#5B4B75] dark:text-[#B9ADD2] max-w-sm">
-              International browser-based music, audio editing, sound analysis, recording, and music productivity tools—processed locally on your device.
+            <p className="text-sm leading-relaxed text-[#1B544B] dark:text-[#D8F5EE]/85 max-w-sm">
+              International browser-based music, audio editing, conversion, recording, and sound analysis tools—processed locally on your device.
             </p>
-            <div className="text-xs leading-relaxed text-[#5B4B75] dark:text-[#B9ADD2] pt-1 space-y-0.5">
+            <div className="text-xs leading-relaxed text-[#1B544B] dark:text-[#D8F5EE]/80 pt-1 space-y-0.5">
               <p>
-                <strong className="text-[#24133D] dark:text-[#F5F2FF]">Part of RajToolBox Network</strong>
+                <strong className="text-[#002420] dark:text-white">Part of RajToolBox Network</strong>
               </p>
               <p>Founded and owned by Raj Singh Sengar</p>
-              <p className="font-mono text-[#7C3AED] dark:text-[#A855F7]">https://rajmusicbox.online</p>
+              <p className="font-mono text-[#007D58] dark:text-[#16E6E0]">https://rajmusicbox.online</p>
             </div>
           </div>
 
-          {/* Categories */}
-          <div className="lg:col-span-3">
-            <h3 className="text-sm font-bold text-[#24133D] dark:text-[#F5F2FF] mb-4">
-              Tool Categories
-            </h3>
-            <ul className="space-y-2.5 text-sm text-[#5B4B75] dark:text-[#B9ADD2]">
+          {/* All 15 Categories */}
+          <div className="lg:col-span-4">
+            <div className="flex items-center justify-between mb-4">
+              <h3 className="text-sm font-bold text-[#002420] dark:text-white">
+                15 Tool Categories
+              </h3>
+              <Link
+                to="/tools"
+                className="text-xs font-bold text-[#007D58] dark:text-[#00F5A0] hover:underline"
+              >
+                All {CATALOG_TOOLS.length} Tools →
+              </Link>
+            </div>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 text-xs text-[#1B544B] dark:text-[#D8F5EE]/85">
               {CATEGORIES.map((cat) => (
                 <li key={cat.slug}>
                   <Link
                     to={`/categories/${cat.slug}`}
-                    className="hover:text-[#7C3AED] dark:hover:text-[#06B6D4] transition-colors"
+                    className="hover:text-[#007D58] dark:hover:text-[#00F5A0] transition-colors line-clamp-1"
                   >
                     {cat.name}
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link to="/tools" className="font-semibold text-[#7C3AED] dark:text-[#A855F7] hover:underline">
-                  View All 36 Tools →
-                </Link>
-              </li>
             </ul>
           </div>
 
           {/* Regions */}
           <div className="lg:col-span-2">
-            <h3 className="text-sm font-bold text-[#24133D] dark:text-[#F5F2FF] mb-4">
-              Regions
+            <h3 className="text-sm font-bold text-[#002420] dark:text-white mb-4">
+              <Link to="/countries" className="hover:text-[#00F5A0] transition-colors">
+                Regions
+              </Link>
             </h3>
-            <ul className="grid grid-cols-2 lg:grid-cols-1 gap-2 text-xs text-[#5B4B75] dark:text-[#B9ADD2]">
+            <ul className="grid grid-cols-2 lg:grid-cols-1 gap-2 text-xs text-[#1B544B] dark:text-[#D8F5EE]/85">
               {COUNTRIES.map((c) => (
                 <li key={c.code}>
                   <Link
                     to={c.path}
-                    className="hover:text-[#7C3AED] dark:hover:text-[#06B6D4] transition-colors whitespace-nowrap"
+                    className="hover:text-[#007D58] dark:hover:text-[#16E6E0] transition-colors whitespace-nowrap"
                   >
                     <span className="mr-1.5" aria-hidden="true">{c.flag}</span>
                     {c.name}
@@ -73,39 +79,44 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Company & Policies */}
-          <div className="lg:col-span-3">
-            <h3 className="text-sm font-bold text-[#24133D] dark:text-[#F5F2FF] mb-4">
+          {/* About & Policies */}
+          <div className="lg:col-span-2">
+            <h3 className="text-sm font-bold text-[#002420] dark:text-white mb-4">
               About &amp; Policies
             </h3>
-            <ul className="space-y-2.5 text-sm text-[#5B4B75] dark:text-[#B9ADD2]">
+            <ul className="space-y-2 text-xs text-[#1B544B] dark:text-[#D8F5EE]/85">
               <li>
-                <Link to="/about" className="hover:text-[#7C3AED] dark:hover:text-[#06B6D4] transition-colors">
+                <Link to="/saved" className="hover:text-[#F000B8] transition-colors">
+                  Saved Tools
+                </Link>
+              </li>
+              <li>
+                <Link to="/about" className="hover:text-[#007D58] dark:hover:text-[#00F5A0] transition-colors">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="hover:text-[#7C3AED] dark:hover:text-[#06B6D4] transition-colors">
+                <Link to="/contact" className="hover:text-[#007D58] dark:hover:text-[#00F5A0] transition-colors">
                   Contact Us
                 </Link>
               </li>
               <li>
-                <Link to="/privacy-policy" className="hover:text-[#7C3AED] dark:hover:text-[#06B6D4] transition-colors">
+                <Link to="/privacy-policy" className="hover:text-[#007D58] dark:hover:text-[#00F5A0] transition-colors">
                   Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link to="/terms-and-conditions" className="hover:text-[#7C3AED] dark:hover:text-[#06B6D4] transition-colors">
-                  Terms and Conditions
+                <Link to="/terms-and-conditions" className="hover:text-[#007D58] dark:hover:text-[#00F5A0] transition-colors">
+                  Terms &amp; Conditions
                 </Link>
               </li>
               <li>
-                <Link to="/disclaimer" className="hover:text-[#7C3AED] dark:hover:text-[#06B6D4] transition-colors">
+                <Link to="/disclaimer" className="hover:text-[#007D58] dark:hover:text-[#00F5A0] transition-colors">
                   Disclaimer
                 </Link>
               </li>
               <li>
-                <Link to="/advertising-policy" className="hover:text-[#7C3AED] dark:hover:text-[#06B6D4] transition-colors">
+                <Link to="/advertising-policy" className="hover:text-[#007D58] dark:hover:text-[#00F5A0] transition-colors">
                   Advertising Policy
                 </Link>
               </li>
@@ -113,7 +124,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-[#EDE6FC] dark:border-[#261C40] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#5B4B75] dark:text-[#A194BC]">
+        <div className="mt-12 pt-7 border-t border-[#CBECE0] dark:border-[#00F5A0]/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#1B544B] dark:text-[#D8F5EE]/75">
           <p>© 2026 RajMusicBox · Part of RajToolBox Network · Founded and owned by Raj Singh Sengar.</p>
           <p>Free browser-based music &amp; audio utilities worldwide.</p>
         </div>

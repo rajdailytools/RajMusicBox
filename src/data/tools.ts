@@ -43,6 +43,15 @@ export type ToolSlug =
   | 'audio-bitrate-calculator'
   | 'sample-rate-converter'
   | 'audio-channel-converter'
+  // Newly added missing tools (8)
+  | 'lyrics-formatter'
+  | 'audio-fade-tool'
+  | 'audio-silence-remover'
+  | 'audio-pitch-changer'
+  | 'audio-reverse-tool'
+  | 'audio-normalizer'
+  | 'audio-metadata-viewer'
+  | 'audio-speed-calculator'
   // Preserved legacy routes (still accessible & working, excluded from duplicate catalogue counts)
   | 'tempo-converter'
   | 'note-duration-calculator';
@@ -2498,9 +2507,441 @@ export const TOOLS: ToolDefinition[] = [
       'Dotted notes introduce bounce and syncopation, while triplets bring swing and rolling momentum to melodies and percussion.',
     ],
   },
+  // ==========================================
+  // NEWLY ADDED REAL BROWSER-LOCAL TOOLS (8)
+  // ==========================================
+  {
+    slug: 'lyrics-formatter',
+    name: 'Lyrics Formatter',
+    shortTitle: 'Lyrics Formatter',
+    category: 'music-creation-composition-tools',
+    secondaryCategories: ['music-player-playlist-tools', 'music-practice-learning-tools'],
+    toolType: 'music-theory',
+    catalogPrimary: true,
+    shortDescription: 'Format, clean, tag [Verse]/[Chorus] sections, strip LRC timestamps, and export song lyrics.',
+    intro:
+      'Organize rough song drafts, remove messy spacing or LRC timestamps, strip chord brackets, count words and singing time, and export clean .TXT or timed .LRC files locally.',
+    seoTitle: 'Lyrics Formatter — Clean, Tag & Export Lyrics | RajMusicBox',
+    seoDescription:
+      'Free online lyrics formatter to clean whitespace, strip LRC timestamps, auto-tag song sections, count words/lines, and export TXT or LRC files.',
+    keywords: ['lyrics formatter', 'song lyrics', 'lrc', 'lyrics cleaner', 'verse chorus', 'format lyrics'],
+    formats: ['TXT', 'LRC'],
+    countries: ALL_COUNTRIES,
+    popular: true,
+    featured: true,
+    recentlyAdded: true,
+    requiresAudioUpload: false,
+    usesMicrophone: false,
+    iconName: 'ListMusic',
+    howItWorks: 'Runs instant deterministic regex formatting inside your browser with live stats and optional LRC timestamp export.',
+    howToUse: [
+      'Paste raw song lyrics, chord sheets, or timestamped LRC text into the input box.',
+      'Toggle formatting options such as stripping timestamps, capitalizing lines, or auto-bracketing sections.',
+      'Review word/line/section counts and copy or download clean .TXT or .LRC files.',
+    ],
+    supportedFormatsText: 'Plain text (.txt), synced lyric sheets (.lrc), and clipboard text.',
+    limitationsText: 'Automatic vocal time is an estimate based on average lyrical phrasing (~2.2 words/second).',
+    privacyNote: CALC_PRIVACY,
+    formulaTitle: 'Estimated Vocal Duration',
+    formulaExpression: 'Est. Time (sec) = Total Lyric Words ÷ 2.2',
+    formulaExplanation: 'Divides lyric word count by a moderate average vocal cadence to approximate verse/chorus run time.',
+    practicalExample: {
+      scenario: 'Cleaning an LRC sheet for a vocal booth lyric stand.',
+      inputs: ['Strip LRC timestamps: On', 'Auto-bracket sections: On', 'Capitalize lines: On'],
+      outcome: 'Produces neat printable lyrics with clear [Verse] and [Chorus] headings and accurate line counts.',
+    },
+    keyFeatures: [
+      'One-click LRC timestamp and [Chord] bracket stripping',
+      'Automatic section heading brackets ([Verse], [Chorus], [Bridge])',
+      'Live word, line, section, and singing-time counters',
+      'Instant Copy, .TXT download, and timed .LRC export',
+    ],
+    relatedSlugs: ['chord-transposer', 'chord-progression-generator', 'song-duration-calculator'],
+    faqs: [
+      {
+        question: 'Does this download copyrighted lyrics from the internet?',
+        answer: 'No. RajMusicBox only formats lyrics that you write or paste directly into your browser.',
+      },
+    ],
+    educationalHeading: 'Formatting Lyrics for Studio Recording & Live Sets',
+    educationalParagraphs: [
+      'Clean, consistently spaced lyrics reduce mistakes during vocal takes, rehearsals, and teleprompter sessions.',
+    ],
+  },
+  {
+    slug: 'audio-fade-tool',
+    name: 'Audio Fade In & Fade Out',
+    shortTitle: 'Fade In / Out',
+    category: 'audio-editing-tools',
+    secondaryCategories: ['volume-sound-enhancement-tools', 'audio-trimmer-extractor-tools'],
+    toolType: 'audio-editing',
+    catalogPrimary: true,
+    shortDescription: 'Apply smooth sine, linear, or exponential fade-in and fade-out curves and export WAV.',
+    intro:
+      'Create silky intros, smooth song endings, or clean podcast transitions with real browser-side fade envelopes and waveform preview.',
+    seoTitle: 'Audio Fade In & Fade Out Tool — Smooth WAV Fades | RajMusicBox',
+    seoDescription:
+      'Add smooth sine, linear, or exponential fade-in and fade-out envelopes to WAV, MP3, OGG, FLAC, or M4A audio privately in your browser.',
+    keywords: ['audio fade in', 'fade out', 'audio fade', 'smooth intro', 'song ending', 'envelope'],
+    formats: ['WAV', 'MP3', 'OGG', 'FLAC', 'M4A', 'AAC'],
+    countries: ALL_COUNTRIES,
+    popular: false,
+    featured: false,
+    recentlyAdded: true,
+    requiresAudioUpload: true,
+    usesMicrophone: false,
+    iconName: 'Waves',
+    howItWorks: 'Multiplies decoded PCM samples by a mathematical fade curve (sine, linear, or exponential) and encodes lossless 16-bit WAV.',
+    howToUse: [
+      'Upload an audio file from your device.',
+      'Adjust fade-in and fade-out sliders and pick a curve shape.',
+      'Click Apply Fade & Render WAV to preview and download.',
+    ],
+    supportedFormatsText: 'Browser-decoded input (WAV, MP3, OGG, FLAC, M4A, AAC); lossless WAV output.',
+    limitationsText: 'Processing runs in browser memory (up to 100 MB input recommended).',
+    privacyNote: LOCAL_AUDIO_PRIVACY,
+    formulaTitle: 'Fade Envelope Curves',
+    formulaExpression: 'Sine: sin(t·π/2) · Linear: t · Exponential: t²',
+    formulaExplanation: 'Normalizes sample position t ∈ [0,1] inside the fade window and scales amplitude smoothly to avoid clicks.',
+    practicalExample: {
+      scenario: 'Softening the ending of a 3-minute acoustic track.',
+      inputs: ['Fade In: 1.5s', 'Fade Out: 4.0s', 'Curve: Smooth Sine'],
+      outcome: 'Removes abrupt start clicks and delivers a natural ending fade exported as WAV.',
+    },
+    keyFeatures: ['Sine, linear, and exponential curves', 'Waveform preview', 'Instant WAV export', 'Zero server upload'],
+    relatedSlugs: ['audio-trimmer', 'audio-normalizer', 'audio-volume-changer'],
+    faqs: [
+      {
+        question: 'Which fade curve sounds most natural for music?',
+        answer: 'Smooth Sine usually feels the most balanced to human hearing across intros and outros.',
+      },
+    ],
+    educationalHeading: 'Why Fade Curves Prevent Audio Clicks',
+    educationalParagraphs: [
+      'Cutting audio mid-waveform introduces audible pops. Short or long fade envelopes guide amplitude smoothly from or to zero.',
+    ],
+  },
+  {
+    slug: 'audio-silence-remover',
+    name: 'Audio Silence Remover',
+    shortTitle: 'Silence Remover',
+    category: 'audio-editing-tools',
+    secondaryCategories: ['mp3-audio-cutter-tools', 'audio-trimmer-extractor-tools'],
+    toolType: 'audio-editing',
+    catalogPrimary: true,
+    shortDescription: 'Automatically detect and remove long silent pauses from voiceovers, podcasts, and tracks.',
+    intro:
+      'Tighten recordings by automatically cutting dead-air gaps below your chosen dBFS threshold while preserving natural padding and micro-crossfades.',
+    seoTitle: 'Audio Silence Remover — Cut Dead Air Online | RajMusicBox',
+    seoDescription:
+      'Automatically detect and strip silent pauses from podcasts, voice notes, and audio files locally in your browser with WAV export.',
+    keywords: ['silence remover', 'remove silence', 'cut dead air', 'podcast cleanup', 'auto trim'],
+    formats: ['WAV', 'MP3', 'OGG', 'FLAC', 'M4A', 'AAC'],
+    countries: ALL_COUNTRIES,
+    popular: false,
+    featured: false,
+    recentlyAdded: true,
+    requiresAudioUpload: true,
+    usesMicrophone: false,
+    iconName: 'VolumeX',
+    howItWorks: 'Scans RMS energy windows to locate segments below your dBFS threshold, keeps requested padding, and joins active audio with short 4 ms crossfades.',
+    howToUse: [
+      'Upload a voice recording, podcast, or music stem.',
+      'Set threshold (dBFS), minimum silence duration, and keep padding (ms).',
+      'Click Remove Silent Gaps to preview saved time and download WAV.',
+    ],
+    supportedFormatsText: 'Browser-decoded input (WAV, MP3, OGG, FLAC, M4A, AAC); lossless WAV output.',
+    limitationsText: 'Very noisy rooms may require a slightly higher threshold (e.g., -30 dBFS) to detect pauses.',
+    privacyNote: LOCAL_AUDIO_PRIVACY,
+    formulaTitle: 'RMS Gate Detection',
+    formulaExpression: 'Level (dBFS) = 20 × log₁₀(RMS)',
+    formulaExplanation: 'Flags contiguous regions staying below the threshold for longer than the minimum silence duration.',
+    practicalExample: {
+      scenario: 'Tightening a 5-minute voiceover with pauses.',
+      inputs: ['Threshold: -38 dBFS', 'Min Silence: 0.5s', 'Padding: 80 ms'],
+      outcome: 'Automatically trims dead air while leaving crisp breathing space between sentences.',
+    },
+    keyFeatures: ['Adjustable dBFS threshold', 'Natural padding control', 'Micro-crossfades prevent pops', 'Time-saved summary'],
+    relatedSlugs: ['silence-detector', 'audio-trimmer', 'audio-normalizer'],
+    faqs: [
+      {
+        question: 'Why keep padding around cuts?',
+        answer: 'Keeping 60–120 ms of padding prevents clipping soft word endings and breaths.',
+      },
+    ],
+    educationalHeading: 'Speeding Up Podcast & Voiceover Editing',
+    educationalParagraphs: [
+      'Automatic silence stripping saves minutes of manual timeline slicing while keeping natural vocal cadence intact.',
+    ],
+  },
+  {
+    slug: 'audio-pitch-changer',
+    name: 'Audio Pitch Changer',
+    shortTitle: 'Pitch Changer',
+    category: 'audio-editing-tools',
+    secondaryCategories: ['music-creation-composition-tools', 'music-practice-learning-tools'],
+    toolType: 'audio-editing',
+    catalogPrimary: true,
+    shortDescription: 'Shift audio pitch up or down in semitones and cents using clean browser resampling.',
+    intro:
+      'Raise or lower song keys, vocal demos, or samples by up to ±12 semitones with ±50 cents fine tuning using clean varispeed resampling.',
+    seoTitle: 'Audio Pitch Changer — Shift Semitones & Cents | RajMusicBox',
+    seoDescription:
+      'Shift audio pitch up or down in semitones and cents locally in your browser with honest varispeed resampling and lossless WAV export.',
+    keywords: ['pitch changer', 'pitch shifter', 'semitone shift', 'change key audio', 'transpose audio'],
+    formats: ['WAV', 'MP3', 'OGG', 'FLAC', 'M4A', 'AAC'],
+    countries: ALL_COUNTRIES,
+    popular: false,
+    featured: false,
+    recentlyAdded: true,
+    requiresAudioUpload: true,
+    usesMicrophone: false,
+    iconName: 'Music4',
+    howItWorks: 'Applies exact equal-temperament resampling ratio 2^(semitones/12) via OfflineAudioContext for artifact-free pitch shifting.',
+    howToUse: [
+      'Upload your audio file.',
+      'Dial in semitones (-12 to +12) and optional fine-tune cents.',
+      'Click Shift Pitch & Render WAV to preview and download.',
+    ],
+    supportedFormatsText: 'Browser-decoded input; lossless 16-bit WAV output.',
+    limitationsText: 'Uses clean varispeed resampling, meaning playback speed shifts proportionally with pitch.',
+    privacyNote: LOCAL_AUDIO_PRIVACY,
+    formulaTitle: 'Equal-Temperament Pitch Ratio',
+    formulaExpression: 'Ratio = 2^(semitones / 12)',
+    formulaExplanation: 'An upward shift of +12 semitones doubles frequency (ratio 2.0); -12 halves frequency (ratio 0.5).',
+    practicalExample: {
+      scenario: 'Dropping a vocal demo by 2 semitones.',
+      inputs: ['Semitones: -2 st', 'Cents: 0'],
+      outcome: 'Shifts pitch down a whole step cleanly at 89.1% speed.',
+    },
+    keyFeatures: ['±12 semitone range', '±50 cents fine tuning', 'Live ratio & duration readout', 'Zero phase artifacts'],
+    relatedSlugs: ['audio-speed-changer', 'audio-speed-calculator', 'chord-transposer'],
+    faqs: [
+      {
+        question: 'Does this keep the exact original tempo?',
+        answer: 'No. Clean browser varispeed resampling pairs pitch and speed naturally without robotic granular artifacts.',
+      },
+    ],
+    educationalHeading: 'Understanding Semitones, Cents & Tape-Style Pitch Shifting',
+    educationalParagraphs: [
+      'Every octave spans 12 semitones (1,200 cents). Classic tape varispeed adjusts pitch and tempo together for maximum sonic clarity.',
+    ],
+  },
+  {
+    slug: 'audio-reverse-tool',
+    name: 'Audio Reverse Tool',
+    shortTitle: 'Audio Reverse',
+    category: 'audio-editing-tools',
+    secondaryCategories: ['audio-analysis-utility-tools'],
+    toolType: 'audio-editing',
+    catalogPrimary: true,
+    shortDescription: 'Reverse any audio clip sample-for-sample across all channels with waveform preview.',
+    intro:
+      'Flip vocals, guitar swells, cymbals, or full tracks backwards for creative reverse-reverb risers, sound design, and audio inspection.',
+    seoTitle: 'Audio Reverse Tool — Reverse WAV & MP3 Locally | RajMusicBox',
+    seoDescription:
+      'Reverse audio files backwards sample-by-sample in your browser with waveform preview and lossless WAV export.',
+    keywords: ['audio reverse', 'reverse audio', 'backwards audio', 'reverse mp3', 'reverse wav'],
+    formats: ['WAV', 'MP3', 'OGG', 'FLAC', 'M4A', 'AAC'],
+    countries: ALL_COUNTRIES,
+    popular: false,
+    featured: false,
+    recentlyAdded: true,
+    requiresAudioUpload: true,
+    usesMicrophone: false,
+    iconName: 'ArrowLeftRight',
+    howItWorks: 'Creates a matching AudioBuffer and copies every channel array from last sample index back to zero.',
+    howToUse: [
+      'Upload an audio file.',
+      'Click Reverse Audio to invert PCM sample order across all channels.',
+      'Inspect the flipped waveform, preview playback, and download WAV.',
+    ],
+    supportedFormatsText: 'Browser-decoded input; lossless 16-bit WAV output.',
+    limitationsText: 'Very long files use extra memory during PCM buffer reversal.',
+    privacyNote: LOCAL_AUDIO_PRIVACY,
+    formulaTitle: 'Sample-Index Inversion',
+    formulaExpression: 'y[i] = x[N − 1 − i]',
+    formulaExplanation: 'Maps each audio frame strictly from the end of the buffer toward the beginning with zero loss.',
+    practicalExample: {
+      scenario: 'Creating a cinematic reverse cymbal swell.',
+      inputs: ['Input: cymbal-crash.wav (3.2s)'],
+      outcome: 'Produces a smooth crescendo swell leading directly into a beat drop.',
+    },
+    keyFeatures: ['Bit-exact channel reversal', 'Before/after waveform view', 'Instant WAV export', 'Zero uploads'],
+    relatedSlugs: ['audio-cutter', 'audio-fade-tool', 'audio-waveform-visualizer'],
+    faqs: [
+      {
+        question: 'Does reversing audio reduce sound quality?',
+        answer: 'No. Reversing sample order is completely lossless when exported as WAV.',
+      },
+    ],
+    educationalHeading: 'Creative Uses for Reversed Audio',
+    educationalParagraphs: [
+      'Producers commonly reverse reverberated vocal phrases and cymbal hits to build anticipation right before choruses and drops.',
+    ],
+  },
+  {
+    slug: 'audio-normalizer',
+    name: 'Audio Normalizer',
+    shortTitle: 'Audio Normalizer',
+    category: 'audio-editing-tools',
+    secondaryCategories: ['volume-sound-enhancement-tools', 'audio-compressor-tools'],
+    toolType: 'audio-editing',
+    catalogPrimary: true,
+    shortDescription: 'Normalize audio to a target Peak or RMS dBFS loudness with anti-clipping protection.',
+    intro:
+      'Bring quiet recordings up to consistent loudness levels without distorting peaks. Compare before-and-after Peak and RMS dBFS readings instantly.',
+    seoTitle: 'Audio Normalizer — Peak & RMS Normalization | RajMusicBox',
+    seoDescription:
+      'Normalize WAV, MP3, OGG, FLAC, or M4A audio to target Peak or RMS dBFS levels safely in your browser with WAV export.',
+    keywords: ['audio normalizer', 'normalize audio', 'peak normalize', 'rms loudness', 'volume level'],
+    formats: ['WAV', 'MP3', 'OGG', 'FLAC', 'M4A', 'AAC'],
+    countries: ALL_COUNTRIES,
+    popular: false,
+    featured: false,
+    recentlyAdded: true,
+    requiresAudioUpload: true,
+    usesMicrophone: false,
+    iconName: 'Volume2',
+    howItWorks: 'Measures peak and RMS energy, computes exact linear gain to reach your target dBFS, clamps RMS mode at a -0.1 dBFS ceiling, and exports WAV.',
+    howToUse: [
+      'Upload your audio file.',
+      'Choose Peak Normalization or RMS Loudness Target and set target dBFS.',
+      'Click Normalize Audio to inspect applied gain and download WAV.',
+    ],
+    supportedFormatsText: 'Browser-decoded input; lossless 16-bit WAV output.',
+    limitationsText: 'RMS normalization is automatically capped so peak samples never exceed -0.1 dBFS.',
+    privacyNote: LOCAL_AUDIO_PRIVACY,
+    formulaTitle: 'Linear Gain Calculation',
+    formulaExpression: 'Gain = 10^(targetDb / 20) ÷ Measured Level',
+    formulaExplanation: 'Applies uniform gain across every sample to hit the exact target amplitude without altering dynamic balance.',
+    practicalExample: {
+      scenario: 'Leveling a quiet acoustic guitar demo.',
+      inputs: ['Mode: Peak', 'Target: -1.0 dBFS'],
+      outcome: 'Raises the entire recording cleanly so the loudest peak sits at -1.0 dBFS.',
+    },
+    keyFeatures: ['Peak & RMS target modes', 'Safety ceiling against clipping', 'Before/after dBFS report', 'Lossless WAV export'],
+    relatedSlugs: ['audio-volume-changer', 'audio-compressor', 'audio-noise-level-analyzer'],
+    faqs: [
+      {
+        question: 'Peak vs. RMS normalization—which should I pick?',
+        answer: 'Use Peak normalization (-1.0 dBFS) for music stems and clean headroom; use RMS mode for spoken-word consistency.',
+      },
+    ],
+    educationalHeading: 'Normalization vs. Dynamic Compression',
+    educationalParagraphs: [
+      'Normalization raises or lowers the entire file by one fixed gain amount, whereas compression reduces the gap between loud and quiet moments.',
+    ],
+  },
+  {
+    slug: 'audio-metadata-viewer',
+    name: 'Audio Metadata Viewer',
+    shortTitle: 'Metadata Viewer',
+    category: 'audio-format-metadata-tools',
+    secondaryCategories: ['audio-analysis-utility-tools', 'audio-converter-tools'],
+    toolType: 'music-analysis',
+    catalogPrimary: true,
+    shortDescription: 'Inspect real ID3v2/ID3v1/RIFF INFO tags, duration, sample rate, channels, and bitrate.',
+    intro:
+      'Read embedded metadata tags and real container headers from MP3, WAV, OGG, FLAC, and M4A files directly inside your browser—with copy and JSON export.',
+    seoTitle: 'Audio Metadata Viewer — ID3 & WAV Tag Inspector | RajMusicBox',
+    seoDescription:
+      'Inspect ID3v2, ID3v1, and RIFF WAVE metadata tags, sample rate, duration, channels, and estimated bitrate privately in your browser.',
+    keywords: ['audio metadata', 'id3 viewer', 'mp3 tags', 'wav metadata', 'audio info', 'tag inspector'],
+    formats: ['MP3', 'WAV', 'OGG', 'FLAC', 'M4A', 'AAC'],
+    countries: ALL_COUNTRIES,
+    popular: false,
+    featured: false,
+    recentlyAdded: true,
+    requiresAudioUpload: true,
+    usesMicrophone: false,
+    iconName: 'FileCheck',
+    howItWorks: 'Parses binary ID3v2/ID3v1 and RIFF LIST/INFO header chunks with DataView and reads decoded stream specs via Web Audio.',
+    howToUse: [
+      'Drop or choose an audio file.',
+      'Inspect technical stream specs alongside embedded ID3/RIFF tags.',
+      'Copy or export the complete metadata report as JSON.',
+    ],
+    supportedFormatsText: 'Binary tag parsing for ID3v2/ID3v1 (MP3) and RIFF LIST-INFO (WAV); stream specs for browser-decoded audio.',
+    limitationsText: 'Reads metadata only (does not rewrite tags inside compressed containers).',
+    privacyNote: LOCAL_AUDIO_PRIVACY,
+    formulaTitle: 'Estimated Average Bitrate',
+    formulaExpression: 'kbps = (File Bytes × 8) ÷ Duration (s) ÷ 1000',
+    formulaExplanation: 'Computes average overall bitrate directly from total byte size and decoded duration.',
+    practicalExample: {
+      scenario: 'Checking release title, artist, sample rate, and bitrate before distribution.',
+      inputs: ['File: master-track.mp3'],
+      outcome: 'Displays exact ID3 tags, 44.1 kHz stereo specs, and estimated kbps immediately.',
+    },
+    keyFeatures: ['ID3v2, ID3v1 & WAV LIST/INFO parsing', 'Decoded sample rate & duration', 'Copy & JSON export', '100% local'],
+    relatedSlugs: ['audio-format-checker', 'audio-bitrate-calculator', 'audio-sample-rate-calculator'],
+    faqs: [
+      {
+        question: 'Are my files uploaded to read ID3 tags?',
+        answer: 'Never. Only the header/footer bytes are read locally in browser memory.',
+      },
+    ],
+    educationalHeading: 'Why Checking Audio Metadata Matters',
+    educationalParagraphs: [
+      'Verifying sample rate, channel count, and ID3 credits before delivery prevents playback glitches and missing track info in players.',
+    ],
+  },
+  {
+    slug: 'audio-speed-calculator',
+    name: 'Audio Speed Calculator',
+    shortTitle: 'Speed Calculator',
+    category: 'music-tempo-bpm-tools',
+    secondaryCategories: ['music-player-playlist-tools', 'audio-editing-tools'],
+    toolType: 'productivity',
+    catalogPrimary: true,
+    shortDescription: 'Calculate new track duration, BPM, and semitone pitch shift from playback speed or target BPM.',
+    intro:
+      'Quickly figure out how playback speed affects track length, DJ BPM matching, podcast listening time, and varispeed pitch shift in semitones and cents.',
+    seoTitle: 'Audio Speed Calculator — Duration, BPM & Pitch Shift | RajMusicBox',
+    seoDescription:
+      'Calculate new audio duration, BPM, and semitone/cents pitch shift from speed percentage or solve speed from target BPM.',
+    keywords: ['audio speed calculator', 'playback speed', 'bpm speed', 'podcast speed', 'varispeed pitch'],
+    formats: ['Calculator'],
+    countries: ALL_COUNTRIES,
+    popular: false,
+    featured: false,
+    recentlyAdded: true,
+    requiresAudioUpload: false,
+    usesMicrophone: false,
+    iconName: 'Gauge',
+    howItWorks: 'Applies inverse duration scaling (D/ratio), linear tempo scaling (BPM×ratio), and logarithmic pitch shift (12·log₂(ratio)).',
+    howToUse: [
+      'Enter original track minutes, seconds, and BPM.',
+      'Choose Speed % or Target BPM mode and enter your value.',
+      'Read exact new duration, BPM, speed ratio, and pitch shift.',
+    ],
+    supportedFormatsText: 'Instant numeric calculator — works for any audio length or genre.',
+    limitationsText: 'Time-stretching plugins preserve pitch independently; pitch shift readout reflects classic varispeed.',
+    privacyNote: CALC_PRIVACY,
+    formulaTitle: 'Speed, Duration & Pitch Formulas',
+    formulaExpression: 'New Dur = D / r · New BPM = BPM × r · Semitones = 12·log₂(r)',
+    formulaExplanation: 'Where r = Speed% / 100 or Target BPM / Original BPM.',
+    practicalExample: {
+      scenario: 'Speeding a 3:30, 120 BPM song up to 125%.',
+      inputs: ['Duration: 3:30', 'BPM: 120', 'Speed: 125%'],
+      outcome: 'New duration 2:48, new tempo 150 BPM, and +3.86 semitones (+386 cents) without time-stretch.',
+    },
+    keyFeatures: ['Speed % and Target BPM modes', 'Quick preset buttons (50%–200%)', 'Exact semitone/cents readout', 'Instant'],
+    relatedSlugs: ['audio-speed-changer', 'bpm-finder', 'song-duration-calculator'],
+    faqs: [
+      {
+        question: 'How much shorter is a song at 125% speed?',
+        answer: 'It plays in 1 / 1.25 = 80% of the original duration (saving 20% time).',
+      },
+    ],
+    educationalHeading: 'DJ Pitch Faders, Podcasts & Time-Stretch Math',
+    educationalParagraphs: [
+      'Understanding exact speed ratios helps DJs transition smoothly between keys and lets podcasters estimate run times accurately.',
+    ],
+  },
 ];
 
-// Primary official 36-tool catalogue (strictly zero duplicates)
+// Primary official 44-tool catalogue (strictly zero duplicates)
 export const CATALOG_TOOLS: ToolDefinition[] = TOOLS.filter((t) => t.catalogPrimary);
 
 export function getToolBySlug(slug: string): ToolDefinition | undefined {

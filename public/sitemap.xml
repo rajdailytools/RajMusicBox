@@ -2,250 +2,326 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://rajmusicbox.online/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/tools</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/categories</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://rajmusicbox.online/countries</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/about</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/contact</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/privacy-policy</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/terms-and-conditions</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/disclaimer</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/advertising-policy</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
-    <loc>https://rajmusicbox.online/categories/audio-editing</loc>
-    <lastmod>2026-12-19</lastmod>
+    <loc>https://rajmusicbox.online/categories/audio-editing-tools</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
-    <loc>https://rajmusicbox.online/categories/music-analysis</loc>
-    <lastmod>2026-12-19</lastmod>
+    <loc>https://rajmusicbox.online/categories/audio-converter-tools</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
-    <loc>https://rajmusicbox.online/categories/music-theory</loc>
-    <lastmod>2026-12-19</lastmod>
+    <loc>https://rajmusicbox.online/categories/mp3-audio-cutter-tools</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
-    <loc>https://rajmusicbox.online/categories/recording-and-sound</loc>
-    <lastmod>2026-12-19</lastmod>
+    <loc>https://rajmusicbox.online/categories/audio-merger-joiner-tools</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
-    <loc>https://rajmusicbox.online/categories/music-productivity</loc>
-    <lastmod>2026-12-19</lastmod>
+    <loc>https://rajmusicbox.online/categories/audio-compressor-tools</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://rajmusicbox.online/categories/volume-sound-enhancement-tools</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://rajmusicbox.online/categories/audio-recording-tools</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://rajmusicbox.online/categories/music-player-playlist-tools</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://rajmusicbox.online/categories/music-creation-composition-tools</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://rajmusicbox.online/categories/music-tempo-bpm-tools</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://rajmusicbox.online/categories/audio-frequency-spectrum-tools</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://rajmusicbox.online/categories/audio-trimmer-extractor-tools</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://rajmusicbox.online/categories/audio-format-metadata-tools</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://rajmusicbox.online/categories/music-practice-learning-tools</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://rajmusicbox.online/categories/audio-analysis-utility-tools</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/tools/audio-converter</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/tools/audio-cutter</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/tools/audio-trimmer</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/tools/audio-merger</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/tools/audio-speed-changer</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/tools/audio-volume-changer</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/tools/audio-compressor</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/tools/audio-format-checker</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/tools/bpm-finder</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/tools/bpm-counter</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/tools/key-finder</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/tools/music-frequency-analyzer</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/tools/audio-waveform-visualizer</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/tools/audio-spectrum-analyzer</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/tools/song-duration-calculator</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/tools/silence-detector</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/tools/chord-progression-generator</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/tools/music-key-calculator</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/tools/chord-finder</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/tools/chord-transposer</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/tools/guitar-tuning-reference</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/tools/metronome</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/tools/frequency-to-note</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/tools/musical-interval-calculator</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/tools/online-voice-recorder</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/tools/microphone-test</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/tools/audio-noise-level-analyzer</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/tools/sound-wave-generator</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/tools/tone-generator</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/tools/white-noise-generator</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/tools/playlist-duration-calculator</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/tools/practice-time-tracker</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/tools/audio-sample-rate-calculator</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/tools/audio-bitrate-calculator</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/tools/sample-rate-converter</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/tools/audio-channel-converter</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/tools/tempo-converter</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/tools/note-duration-calculator</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://rajmusicbox.online/tools/lyrics-formatter</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://rajmusicbox.online/tools/audio-fade-tool</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://rajmusicbox.online/tools/audio-silence-remover</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://rajmusicbox.online/tools/audio-pitch-changer</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://rajmusicbox.online/tools/audio-reverse-tool</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://rajmusicbox.online/tools/audio-normalizer</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://rajmusicbox.online/tools/audio-metadata-viewer</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://rajmusicbox.online/tools/audio-speed-calculator</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/country/india/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/country/usa/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/country/uk/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/country/canada/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/country/australia/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/country/germany/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/country/france/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/country/uae/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/country/singapore/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://rajmusicbox.online/country/japan/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
 </urlset>

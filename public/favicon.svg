@@ -1,14 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="rmb-grad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#7C3AED" />
-      <stop offset="100%" stop-color="#4F46E5" />
+    <linearGradient id="bg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#003B35" />
+      <stop offset="100%" stop-color="#001E1B" />
+    </linearGradient>
+    <linearGradient id="tri" x1="12" y1="10" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F000B8" />
+      <stop offset="50%" stop-color="#A12BFF" />
+      <stop offset="100%" stop-color="#00F5A0" />
+    </linearGradient>
+    <linearGradient id="note" x1="18" y1="16" x2="46" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF941F" />
+      <stop offset="100%" stop-color="#00F5A0" />
     </linearGradient>
   </defs>
-  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#rmb-grad)" />
-  <rect x="15" y="29" width="4.5" height="15" rx="2.25" fill="#EDE9FE" opacity="0.88" />
-  <rect x="22.5" y="21" width="4.5" height="23" rx="2.25" fill="#FFFFFF" />
-  <path d="M33.5 41V19.5L47.5 16V37.5" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
-  <ellipse cx="30.5" cy="42.5" rx="4.6" ry="3.6" transform="rotate(-14 30.5 42.5)" fill="#FFFFFF" />
-  <ellipse cx="44.5" cy="39" rx="4.6" ry="3.6" transform="rotate(-14 44.5 39)" fill="#DDD6FE" />
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bg)" stroke="#00F5A0" stroke-width="2.5"/>
+  <path d="M16 15C16 11.4 19.9 9.2 23 11L49.5 26C52.6 27.8 52.6 32.2 49.5 34L23 49C19.9 50.8 16 48.6 16 45V15Z" fill="url(#tri)"/>
+  <path d="M27.5 40V23.5L40.5 20V36.5" stroke="url(#note)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="24" cy="40.8" rx="4.8" ry="3.8" transform="rotate(-14 24 40.8)" fill="#FF941F"/>
+  <ellipse cx="37" cy="37.5" rx="4.8" ry="3.8" transform="rotate(-14 37 37.5)" fill="#00F5A0"/>
 </svg>
