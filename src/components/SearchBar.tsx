@@ -1,9 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, Clock, Globe2, LayoutGrid, Search, SlidersHorizontal, X } from 'lucide-react';
+import { ArrowRight, BookOpen, Clock, LayoutGrid, Search, SlidersHorizontal, X } from 'lucide-react';
 import { CATALOG_TOOLS, searchTools, ToolDefinition } from '../data/tools';
 import { CATEGORIES, getCategoryBySlug, MusicCategory } from '../data/categories';
-import { COUNTRIES, CountryDefinition } from '../data/countries';
+import { AUDIO_GUIDES, AudioGuide } from '../data/guides';
 import { useRecentSearches } from '../hooks/useRecentSearches';
 import { Circular3DIcon } from './Circular3DIcon';
 import { getToolNeonVariant } from '../data/categoryTools';
@@ -33,7 +33,7 @@ const POPULAR_TERMS = [
 type DropdownItem =
   | { kind: 'tool'; tool: ToolDefinition }
   | { kind: 'category'; category: MusicCategory }
-  | { kind: 'country'; country: CountryDefinition };
+  | { kind: 'guide'; guide: AudioGuide };
 
 export function SearchBar({
   initialQuery = '',
@@ -89,24 +89,24 @@ export function SearchBar({
     ).slice(0, 3);
   }, [query]);
 
-  const countryResults: CountryDefinition[] = useMemo(() => {
+  const guideResults: AudioGuide[] = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return [];
-    return COUNTRIES.filter(
-      (c) =>
-        c.name.toLowerCase().includes(q) ||
-        c.nativeLabel.toLowerCase().includes(q) ||
-        c.code.toLowerCase() === q ||
-        c.searchKeywords.some((k) => k.toLowerCase().includes(q))
+    return AUDIO_GUIDES.filter(
+      (g) =>
+        g.title.toLowerCase().includes(q) ||
+        g.shortTitle.toLowerCase().includes(q) ||
+        g.category.toLowerCase().includes(q) ||
+        g.summary.toLowerCase().includes(q)
     ).slice(0, 3);
   }, [query]);
 
   const combinedItems: DropdownItem[] = useMemo(() => {
     const items: DropdownItem[] = toolResults.map((tool) => ({ kind: 'tool', tool }));
     categoryResults.forEach((category) => items.push({ kind: 'category', category }));
-    countryResults.forEach((country) => items.push({ kind: 'country', country }));
+    guideResults.forEach((guide) => items.push({ kind: 'guide', guide }));
     return items;
-  }, [toolResults, categoryResults, countryResults]);
+  }, [toolResults, categoryResults, guideResults]);
 
   const handleChange = (val: string) => {
     setQuery(val);
@@ -140,7 +140,7 @@ export function SearchBar({
         const picked = combinedItems[activeIndex] ?? combinedItems[0];
         if (picked.kind === 'tool') goToPath(`/tools/${picked.tool.slug}`, query || picked.tool.name);
         else if (picked.kind === 'category') goToPath(`/categories/${picked.category.slug}`, query || picked.category.name);
-        else goToPath(picked.country.path, query || picked.country.name);
+        else goToPath(`/guides/${picked.guide.slug}`, query || picked.guide.shortTitle);
       } else if (query.trim()) {
         addRecentSearch(query);
         setIsOpen(false);
@@ -255,7 +255,7 @@ export function SearchBar({
                 <span>
                   {query.trim()
                     ? `${toolResults.length} tools${categoryResults.length ? ` · ${categoryResults.length} categories` : ''}${
-                        countryResults.length ? ` · ${countryResults.length} regions` : ''
+                        guideResults.length ? ` · ${guideResults.length} guides` : ''
                       }`
                     : 'Popular music & audio tools'}
                 </span>
@@ -333,12 +333,12 @@ export function SearchBar({
                     );
                   }
 
-                  const country = item.country;
+                  const guide = item.guide;
                   return (
-                    <li key={`country-${country.code}`} role="option" aria-selected={isHighlighted}>
+                    <li key={`guide-${guide.slug}`} role="option" aria-selected={isHighlighted}>
                       <button
                         type="button"
-                        onClick={() => goToPath(country.path, query || country.name)}
+                        onClick={() => goToPath(`/guides/${guide.slug}`, query || guide.shortTitle)}
                         onMouseEnter={() => setActiveIndex(index)}
                         className={`w-full text-left px-4 py-2.5 flex items-center justify-between gap-3 transition-colors cursor-pointer ${
                           isHighlighted
@@ -347,16 +347,15 @@ export function SearchBar({
                         }`}
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <span className="w-12 h-12 rounded-full bg-[#E1FBF9] dark:bg-[#003B35] border-2 border-[#16E6E0] flex items-center justify-center shrink-0 text-xl">
-                            {country.flag}
+                          <span className="w-12 h-12 rounded-full bg-[#E1FBF9] dark:bg-[#003B35] border-2 border-[#16E6E0] text-[#008A8F] dark:text-[#16E6E0] flex items-center justify-center shrink-0">
+                            <BookOpen className="w-5 h-5" aria-hidden="true" />
                           </span>
                           <div className="min-w-0">
-                            <div className="text-sm font-bold text-[#002420] dark:text-white truncate flex items-center gap-1.5">
-                              <span>{country.name}</span>
-                              <Globe2 className="w-3.5 h-3.5 text-[#16E6E0]" aria-hidden="true" />
+                            <div className="text-sm font-bold text-[#002420] dark:text-white truncate">
+                              {guide.shortTitle}
                             </div>
                             <div className="text-xs text-[#4F7D74] dark:text-[#D8F5EE]/75 truncate">
-                              Country Music Tools Hub
+                              Guide · {guide.category} · {guide.readTimeMinutes} min read
                             </div>
                           </div>
                         </div>

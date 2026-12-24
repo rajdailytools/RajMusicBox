@@ -6,7 +6,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 
-const SITE_ORIGIN = 'https://rajmusicbox.online';
+const SITE_ORIGIN = 'https://www.rajmusicbox.online';
 const LASTMOD = new Date().toISOString().slice(0, 10);
 
 function readFile(relPath) {
@@ -38,38 +38,41 @@ function extractToolSlugs(source) {
   return matches.map((m) => m[1]);
 }
 
-function extractCountryPaths(source) {
-  const matches = [...source.matchAll(/^\s{4}path:\s*'(\/country\/[^']+)',/gm)];
+function extractGuideSlugs(source) {
+  const arrayStart = source.indexOf('export const AUDIO_GUIDES');
+  const section = arrayStart !== -1 ? source.slice(arrayStart) : source;
+  const matches = [...section.matchAll(/^\s{4}slug:\s*'([^']+)',/gm)];
   return matches.map((m) => m[1]);
 }
 
 function buildSitemap() {
   const categoriesSrc = readFile('src/data/categories.ts');
   const toolsSrc = readFile('src/data/tools.ts');
-  const countriesSrc = readFile('src/data/countries.ts');
+  const guidesSrc = readFile('src/data/guides.ts');
 
   const categorySlugs = extractPrimaryCategorySlugs(categoriesSrc);
   const toolSlugs = extractToolSlugs(toolsSrc);
-  const countryPaths = extractCountryPaths(countriesSrc);
+  const guideSlugs = extractGuideSlugs(guidesSrc);
 
   const staticPaths = [
     '/',
-    '/tools',
-    '/categories',
-    '/countries',
-    '/about',
-    '/contact',
-    '/privacy-policy',
-    '/terms-and-conditions',
-    '/disclaimer',
-    '/advertising-policy',
+    '/tools/',
+    '/categories/',
+    '/guides/',
+    '/about/',
+    '/about-founder/',
+    '/contact/',
+    '/privacy-policy/',
+    '/terms-and-conditions/',
+    '/disclaimer/',
+    '/advertising-policy/',
   ];
 
   const orderedPaths = [
     ...staticPaths,
-    ...categorySlugs.map((slug) => `/categories/${slug}`),
-    ...toolSlugs.map((slug) => `/tools/${slug}`),
-    ...countryPaths,
+    ...categorySlugs.map((slug) => `/categories/${slug}/`),
+    ...toolSlugs.map((slug) => `/tools/${slug}/`),
+    ...guideSlugs.map((slug) => `/guides/${slug}/`),
   ];
 
   // Deduplicate and reject any query strings, hashes, or accidental non-root paths
@@ -84,9 +87,9 @@ function buildSitemap() {
     validUrls.push(fullUrl);
   }
 
-  if (categorySlugs.length === 0 || toolSlugs.length === 0 || countryPaths.length === 0) {
+  if (categorySlugs.length === 0 || toolSlugs.length === 0 || guideSlugs.length === 0) {
     throw new Error(
-      `Sitemap extraction failed (categories=${categorySlugs.length}, tools=${toolSlugs.length}, countries=${countryPaths.length})`
+      `Sitemap extraction failed (categories=${categorySlugs.length}, tools=${toolSlugs.length}, guides=${guideSlugs.length})`
     );
   }
 
@@ -104,7 +107,7 @@ function buildSitemap() {
   fs.writeFileSync(outPath, xmlLines.join('\n'), 'utf8');
 
   console.log(
-    `Generated public/sitemap.xml with ${validUrls.length} unique URLs (${staticPaths.length} static, ${categorySlugs.length} categories, ${toolSlugs.length} tools, ${countryPaths.length} countries).`
+    `Generated public/sitemap.xml with ${validUrls.length} unique URLs (${staticPaths.length} static, ${categorySlugs.length} categories, ${toolSlugs.length} tools, ${guideSlugs.length} guides).`
   );
 }
 

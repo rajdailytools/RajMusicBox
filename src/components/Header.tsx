@@ -1,19 +1,20 @@
 import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Heart, Menu, Moon, Search, Sun, X, Globe2, ChevronRight } from 'lucide-react';
+import { BookOpen, ChevronRight, Heart, Menu, Moon, Search, Sun, X } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { useTheme } from '../context/ThemeContext';
 import { useFavorites } from '../hooks/useFavorites';
 import { SearchBar } from './SearchBar';
 import { CATEGORIES } from '../data/categories';
-import { COUNTRIES } from '../data/countries';
+import { AUDIO_GUIDES } from '../data/guides';
 
 const NAV_ITEMS = [
   { label: 'Home', to: '/' },
   { label: 'Tools', to: '/tools' },
   { label: 'Categories', to: '/categories' },
-  { label: 'Countries', to: '/countries' },
-  { label: 'Saved', to: '/saved' },
+  { label: 'Guides', to: '/guides' },
+  { label: 'About', to: '/about' },
+  { label: 'Saved Tools', to: '/saved' },
 ];
 
 export function Header() {
@@ -80,7 +81,7 @@ export function Header() {
 
           <nav
             aria-label="Main navigation"
-            className="hidden md:flex items-center gap-1 lg:gap-2 text-sm font-semibold"
+            className="hidden md:flex items-center gap-1 lg:gap-1.5 text-sm font-semibold"
           >
             {NAV_ITEMS.map((item) => (
               <NavLink
@@ -88,7 +89,7 @@ export function Header() {
                 to={item.to}
                 end={item.to === '/'}
                 className={({ isActive }) =>
-                  `px-3.5 py-1.5 rounded-full whitespace-nowrap shrink-0 transition-all ${
+                  `px-3 lg:px-3.5 py-1.5 rounded-full whitespace-nowrap shrink-0 transition-all ${
                     isActive
                       ? 'bg-gradient-to-r from-[#00F5A0] to-[#00C86B] text-[#00241A] shadow-[0_0_16px_rgba(0,245,160,0.45)]'
                       : 'text-[#1B544B] dark:text-[#D8F5EE] hover:text-[#002420] dark:hover:text-white hover:bg-[#00C87A]/10 dark:hover:bg-[#00F5A0]/12'
@@ -193,10 +194,10 @@ export function Header() {
               ))}
               <div className="pt-2 flex gap-2">
                 <Link
-                  to="/about"
+                  to="/about-founder"
                   className="flex-1 text-center px-3 py-2 rounded-xl text-xs font-semibold border border-[#B8E6D7] dark:border-[#00F5A0]/20 text-[#1B544B] dark:text-[#D8F5EE] hover:border-[#00F5A0]"
                 >
-                  About
+                  About Founder
                 </Link>
                 <Link
                   to="/contact"
@@ -235,23 +236,29 @@ export function Header() {
               </ul>
             </div>
 
-            {/* 10 Countries */}
+            {/* Popular Audio Guides */}
             <div className="mt-6 pt-5 border-t border-[#CBECE0] dark:border-[#00F5A0]/15 pb-8">
-              <div className="flex items-center gap-1.5 mb-3 px-1">
-                <Globe2 className="w-3.5 h-3.5 text-[#16E6E0]" />
-                <h2 className="text-xs font-bold uppercase tracking-wider text-[#007D58] dark:text-[#16E6E0]">
-                  Global Regions
-                </h2>
+              <div className="flex items-center justify-between mb-3 px-1">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#007D58] dark:text-[#16E6E0]">
+                  <BookOpen className="w-3.5 h-3.5" />
+                  Audio Guides
+                </span>
+                <Link
+                  to="/guides"
+                  className="text-xs font-semibold text-[#1B544B] dark:text-[#D8F5EE] hover:text-[#16E6E0]"
+                >
+                  All {AUDIO_GUIDES.length}
+                </Link>
               </div>
-              <div className="grid grid-cols-2 gap-1.5">
-                {COUNTRIES.map((country) => (
+              <div className="space-y-1">
+                {AUDIO_GUIDES.slice(0, 6).map((guide) => (
                   <Link
-                    key={country.code}
-                    to={country.path}
-                    className="flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs font-medium bg-white/80 dark:bg-[#002B25] border border-[#CBECE0] dark:border-[#00F5A0]/15 text-[#002420] dark:text-[#D8F5EE] hover:border-[#00F5A0] transition-colors truncate"
+                    key={guide.slug}
+                    to={`/guides/${guide.slug}`}
+                    className="flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium bg-white/75 dark:bg-[#002B25] border border-[#CBECE0] dark:border-[#00F5A0]/15 text-[#002420] dark:text-[#D8F5EE] hover:border-[#16E6E0] transition-colors truncate"
                   >
-                    <span aria-hidden="true">{country.flag}</span>
-                    <span className="truncate">{country.name}</span>
+                    <span className="truncate">{guide.shortTitle}</span>
+                    <ChevronRight className="w-3.5 h-3.5 opacity-60 shrink-0" />
                   </Link>
                 ))}
               </div>
@@ -265,7 +272,7 @@ export function Header() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Search RajMusicBox tools"
+          aria-label="Search RajMusicBox tools and guides"
           className="fixed inset-0 z-50 flex items-start justify-center pt-20 sm:pt-28 px-4 bg-[#001210]/75 backdrop-blur-xs"
           onClick={() => setSearchOpen(false)}
         >
@@ -275,7 +282,7 @@ export function Header() {
           >
             <div className="flex items-center justify-between mb-3 px-1">
               <span className="text-sm font-bold text-[#002420] dark:text-white">
-                Search music &amp; audio tools
+                Search music tools &amp; guides
               </span>
               <button
                 type="button"
@@ -288,7 +295,7 @@ export function Header() {
             <SearchBar
               autoFocus
               size="lg"
-              placeholder="Search tools, categories, formats, countries..."
+              placeholder="Search tools, categories, formats, guides..."
               onSelectResult={() => setSearchOpen(false)}
             />
           </div>

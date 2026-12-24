@@ -2,9 +2,10 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
+  BookOpen,
   CheckCircle2,
+  Clock,
   Clock3,
-  Globe2,
   ShieldCheck,
   SlidersHorizontal,
   Zap,
@@ -14,11 +15,12 @@ import { SearchBar } from '../components/SearchBar';
 import { HeroAudioScene } from '../components/HeroAudioScene';
 import { CircularToolCard } from '../components/CircularToolCard';
 import { CategoryCarousel } from '../components/CategoryCarousel';
+import { NetworkSection } from '../components/NetworkSection';
 import { AdSlot } from '../components/AdSlot';
 import { FaqAccordion } from '../components/FaqAccordion';
-import { NeonVariant } from '../components/Circular3DIcon';
+import { NeonVariant, pickCardBorderClass } from '../components/Circular3DIcon';
 import { CATEGORIES } from '../data/categories';
-import { COUNTRIES } from '../data/countries';
+import { AUDIO_GUIDES } from '../data/guides';
 import { CATALOG_TOOLS, getToolBySlug, ToolDefinition, ToolSlug } from '../data/tools';
 import { useRecentTools } from '../hooks/useRecentTools';
 
@@ -64,26 +66,19 @@ const HOME_FAQS = [
   },
 ];
 
-const COUNTRY_ACCENT_BORDERS = [
-  'hover:border-[#00F5A0]',
-  'hover:border-[#FF941F]',
-  'hover:border-[#F000B8]',
-  'hover:border-[#16E6E0]',
-  'hover:border-[#A12BFF]',
-];
-
 export function HomePage() {
   const { recentSlugs } = useRecentTools();
   const [filterPanelOpen, setFilterPanelOpen] = useState(false);
-  const [quickCountry, setQuickCountry] = useState('');
   const [quickCategory, setQuickCategory] = useState('');
+  const [quickType, setQuickType] = useState('');
   const navigate = useNavigate();
 
   const quickAccessTools = QUICK_ACCESS_CONFIG.map((cfg) => ({
     ...cfg,
     tool: getToolBySlug(cfg.slug),
-  })).filter((x): x is { slug: ToolSlug; displayName: string; variant: NeonVariant; tool: ToolDefinition } =>
-    Boolean(x.tool)
+  })).filter(
+    (x): x is { slug: ToolSlug; displayName: string; variant: NeonVariant; tool: ToolDefinition } =>
+      Boolean(x.tool)
   );
 
   const recentlyUsedTools = recentSlugs
@@ -94,10 +89,12 @@ export function HomePage() {
     (t) => t.featured && !QUICK_ACCESS_CONFIG.some((q) => q.slug === t.slug)
   ).slice(0, 6);
 
+  const previewGuides = AUDIO_GUIDES.slice(0, 6);
+
   const applyQuickFilter = () => {
     const params = new URLSearchParams();
     if (quickCategory) params.set('category', quickCategory);
-    if (quickCountry) params.set('country', quickCountry);
+    if (quickType) params.set('type', quickType);
     navigate(`/tools${params.toString() ? `?${params.toString()}` : ''}`);
   };
 
@@ -105,7 +102,7 @@ export function HomePage() {
     <div className="relative overflow-x-clip">
       <SeoHead
         title="RajMusicBox — Free Online Music & Audio Tools"
-        description={`Create Music. Edit Audio. Sound Better. Convert, edit, cut, merge, enhance and analyze audio with ${CATALOG_TOOLS.length} free browser-local tools across ${CATEGORIES.length} categories on RajMusicBox.`}
+        description={`Create Music. Edit Audio. Sound Better. Convert, edit, cut, merge, enhance and analyze audio with ${CATALOG_TOOLS.length} free browser-local tools across ${CATEGORIES.length} categories plus ${AUDIO_GUIDES.length} audio guides.`}
         path="/"
         faqs={HOME_FAQS}
       />
@@ -168,7 +165,7 @@ export function HomePage() {
             size="lg"
             placeholder="Search music tools..."
             onFilterClick={() => setFilterPanelOpen((prev) => !prev)}
-            filterActiveCount={(quickCategory ? 1 : 0) + (quickCountry ? 1 : 0)}
+            filterActiveCount={(quickCategory ? 1 : 0) + (quickType ? 1 : 0)}
           />
 
           {filterPanelOpen && (
@@ -194,19 +191,19 @@ export function HomePage() {
 
                 <label className="block space-y-1">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-[#007D58] dark:text-[#16E6E0]">
-                    Country / Region
+                    Tool Type
                   </span>
                   <select
-                    value={quickCountry}
-                    onChange={(e) => setQuickCountry(e.target.value)}
+                    value={quickType}
+                    onChange={(e) => setQuickType(e.target.value)}
                     className="w-full rounded-xl border border-[#B8E6D7] dark:border-[#00F5A0]/30 bg-white dark:bg-[#001E1B] px-3 py-2.5 text-xs sm:text-sm text-[#002420] dark:text-white focus:outline-none focus:border-[#16E6E0]"
                   >
-                    <option value="">All Countries (10)</option>
-                    {COUNTRIES.map((c) => (
-                      <option key={c.code} value={c.code}>
-                        {c.flag} {c.name}
-                      </option>
-                    ))}
+                    <option value="">All Tool Types</option>
+                    <option value="audio-editing">Audio Editing &amp; Conversion</option>
+                    <option value="music-analysis">Music Analysis</option>
+                    <option value="music-theory">Music Creation &amp; Theory</option>
+                    <option value="recording">Recording &amp; Sound</option>
+                    <option value="productivity">Music Productivity</option>
                   </select>
                 </label>
 
@@ -222,7 +219,7 @@ export function HomePage() {
                     type="button"
                     onClick={() => {
                       setQuickCategory('');
-                      setQuickCountry('');
+                      setQuickType('');
                     }}
                     className="px-3 py-2.5 rounded-xl border border-[#B8E6D7] dark:border-white/20 text-xs font-semibold text-[#1B544B] dark:text-[#D8F5EE] hover:border-[#F000B8] cursor-pointer"
                   >
@@ -307,55 +304,61 @@ export function HomePage() {
         <AdSlot placement="home-after-featured" />
       </div>
 
-      {/* SECTION 4: BROWSE BY COUNTRY & REGION (10 VISIBLE CARDS) */}
+      {/* SECTION 4: MUSIC & AUDIO GUIDES PREVIEW */}
       <section
-        id="countries"
-        aria-labelledby="countries-heading"
+        aria-labelledby="guides-preview-heading"
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-18"
       >
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-[#008A8F] dark:text-[#16E6E0] inline-flex items-center gap-1.5">
-              <Globe2 className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>International Hubs</span>
+              <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Learn Audio &amp; Music</span>
             </p>
             <h2
-              id="countries-heading"
+              id="guides-preview-heading"
               className="mt-1 text-xl sm:text-3xl font-extrabold tracking-tight text-[#002420] dark:text-white"
             >
-              Browse by Country &amp; Region
+              Music &amp; Audio Guides
             </h2>
           </div>
           <Link
-            to="/countries"
+            to="/guides"
             className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#008A8F] dark:text-[#16E6E0] hover:underline whitespace-nowrap"
           >
-            <span>View all 10 regions</span>
+            <span>View all {AUDIO_GUIDES.length} guides</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4">
-          {COUNTRIES.map((country, idx) => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          {previewGuides.map((guide) => (
             <Link
-              key={country.code}
-              to={country.path}
-              className={`group rounded-2xl rmb-glass p-3.5 sm:p-4 ${COUNTRY_ACCENT_BORDERS[idx % COUNTRY_ACCENT_BORDERS.length]} hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-2.5`}
+              key={guide.slug}
+              to={`/guides/${guide.slug}`}
+              className={`group rounded-3xl p-5 flex flex-col justify-between rmb-card-tilt ${pickCardBorderClass(guide.variant)}`}
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-2xl leading-none" role="img" aria-label={`${country.name} flag`}>
-                  {country.flag}
-                </span>
-                <ArrowRight className="w-4 h-4 text-[#4F7D74] dark:text-[#D8F5EE]/60 group-hover:text-[#00F5A0] transition-colors shrink-0" />
-              </div>
-              <div className="min-w-0">
-                <h3 className="text-xs sm:text-sm font-bold text-[#002420] dark:text-white truncate">
-                  {country.name}
+              <div>
+                <div className="flex items-center justify-between gap-2 text-[11px] mb-2">
+                  <span className="font-bold uppercase tracking-wider text-[#007D58] dark:text-[#00F5A0]">
+                    {guide.category}
+                  </span>
+                  <span className="inline-flex items-center gap-1 font-mono text-[#4F7D74] dark:text-[#D8F5EE]/70">
+                    <Clock className="w-3 h-3" aria-hidden="true" />
+                    {guide.readTimeMinutes}m
+                  </span>
+                </div>
+                <h3 className="text-sm sm:text-base font-extrabold text-[#002420] dark:text-white group-hover:text-[#007D58] dark:group-hover:text-[#00F5A0] transition-colors">
+                  {guide.shortTitle}
                 </h3>
-                <p className="text-[11px] text-[#4F7D74] dark:text-[#D8F5EE]/70 truncate mt-0.5">
-                  {country.nativeLabel}
+                <p className="mt-1.5 text-xs leading-relaxed text-[#1B544B] dark:text-[#D8F5EE]/80 line-clamp-2">
+                  {guide.summary}
                 </p>
               </div>
+              <span className="mt-3.5 text-xs font-bold text-[#007D58] dark:text-[#16E6E0] inline-flex items-center gap-1">
+                <span>Read Guide</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </span>
             </Link>
           ))}
         </div>
@@ -414,7 +417,7 @@ export function HomePage() {
         <AdSlot placement="home-native-guides" />
       </div>
 
-      {/* SECTION 6: WHY CHOOSE RAJMUSICBOX (Tools-only concise value props) */}
+      {/* SECTION 6: WHY CHOOSE RAJMUSICBOX */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-18">
         <div className="rounded-3xl rmb-glass p-6 sm:p-10">
           <div className="max-w-2xl mb-8">
@@ -460,7 +463,7 @@ export function HomePage() {
                 Desktop &amp; Mobile Ready
               </h3>
               <p className="text-xs sm:text-sm leading-relaxed text-[#1B544B] dark:text-[#D8F5EE]/80">
-                Dark Emerald Neon &amp; Soft Mint modes, saved favorites, and 10 global region hubs.
+                Dark Emerald Neon &amp; Soft Mint modes, saved favorites, and 25 original audio guides.
               </p>
             </div>
           </div>
@@ -488,6 +491,11 @@ export function HomePage() {
           </Link>
         </div>
       </section>
+
+      {/* SECTION 8: EXPLORE THE RAJTOOLBOX NETWORK (All 26 Websites) */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20">
+        <NetworkSection id="network" />
+      </div>
     </div>
   );
 }

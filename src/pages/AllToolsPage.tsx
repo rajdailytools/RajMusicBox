@@ -17,7 +17,6 @@ import { CircularToolCard } from '../components/CircularToolCard';
 import { AdSlot } from '../components/AdSlot';
 import { CATEGORIES, CategorySlug } from '../data/categories';
 import { CATEGORY_TOOL_SLUGS } from '../data/categoryTools';
-import { COUNTRIES, CountryCode, isValidCountryCode } from '../data/countries';
 import {
   CATALOG_TOOLS,
   getToolBySlug,
@@ -51,8 +50,6 @@ export function AllToolsPage() {
   const { isFavorite } = useFavorites();
 
   const query = searchParams.get('q') ?? '';
-  const rawCountry = searchParams.get('country') ?? 'all';
-  const selectedCountry: CountryCode | 'all' = isValidCountryCode(rawCountry) ? rawCountry : 'all';
   const rawCategory = searchParams.get('category') ?? 'all';
   const selectedCategory: CategorySlug | 'all' = CATEGORIES.some((c) => c.slug === rawCategory)
     ? (rawCategory as CategorySlug)
@@ -87,9 +84,6 @@ export function AllToolsPage() {
   const filteredTools = useMemo(() => {
     let pool = searchTools(query, CATALOG_TOOLS);
 
-    if (selectedCountry !== 'all') {
-      pool = pool.filter((t) => t.countries.includes(selectedCountry));
-    }
     if (selectedCategory !== 'all') {
       const mapped = CATEGORY_TOOL_SLUGS[selectedCategory] ?? [];
       pool = pool.filter(
@@ -115,15 +109,11 @@ export function AllToolsPage() {
       });
     }
     return sorted;
-  }, [query, selectedCountry, selectedCategory, selectedType, popularOnly, recentOnly, savedOnly, sortBy, isFavorite]);
+  }, [query, selectedCategory, selectedType, popularOnly, recentOnly, savedOnly, sortBy, isFavorite]);
 
   const activeChips = useMemo(() => {
     const chips: { key: string; label: string; onRemove: () => void }[] = [];
     if (query.trim()) chips.push({ key: 'q', label: `"${query.trim()}"`, onRemove: () => updateParams({ q: null }) });
-    if (selectedCountry !== 'all') {
-      const c = COUNTRIES.find((item) => item.code === selectedCountry);
-      chips.push({ key: 'country', label: c ? `${c.flag} ${c.name}` : selectedCountry, onRemove: () => updateParams({ country: null }) });
-    }
     if (selectedCategory !== 'all') {
       const cat = CATEGORIES.find((item) => item.slug === selectedCategory);
       chips.push({ key: 'category', label: cat?.shortName ?? selectedCategory, onRemove: () => updateParams({ category: null }) });
@@ -136,7 +126,7 @@ export function AllToolsPage() {
     if (recentOnly) chips.push({ key: 'recent', label: 'Recently Added', onRemove: () => updateParams({ recent: null }) });
     if (savedOnly) chips.push({ key: 'saved', label: 'Saved', onRemove: () => updateParams({ saved: null }) });
     return chips;
-  }, [query, selectedCountry, selectedCategory, selectedType, popularOnly, recentOnly, savedOnly]);
+  }, [query, selectedCategory, selectedType, popularOnly, recentOnly, savedOnly]);
 
   const recentTools = recentSlugs
     .map((s) => getToolBySlug(s))
@@ -176,7 +166,7 @@ export function AllToolsPage() {
           </span>
         </h1>
         <p className="mt-2.5 text-sm sm:text-base text-[#1B544B] dark:text-[#D8F5EE]/85 leading-relaxed">
-          Combine search, category, country, tool type, popularity, saved status, and sorting to find the right utility instantly.
+          Combine search, category, tool type, popularity, saved status, and sorting to find the right utility instantly.
         </p>
       </div>
 
@@ -208,25 +198,7 @@ export function AllToolsPage() {
         </div>
 
         <div className={`${mobileFiltersOpen ? 'block' : 'hidden'} md:block rounded-3xl rmb-glass p-4 sm:p-5 space-y-4`}>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-            <label className="block space-y-1">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#007D58] dark:text-[#16E6E0]">
-                Country / Region
-              </span>
-              <select
-                value={selectedCountry}
-                onChange={(e) => updateParams({ country: e.target.value })}
-                className="w-full rounded-xl border border-[#B8E6D7] dark:border-[#00F5A0]/30 bg-white dark:bg-[#001E1B] px-3 py-2.5 text-sm text-[#002420] dark:text-white focus:outline-none focus:border-[#00F5A0]"
-              >
-                <option value="all">All Countries (10)</option>
-                {COUNTRIES.map((c) => (
-                  <option key={c.code} value={c.code}>
-                    {c.flag} {c.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
             <label className="block space-y-1">
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#007D58] dark:text-[#00F5A0]">
                 Category

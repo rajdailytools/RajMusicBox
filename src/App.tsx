@@ -13,10 +13,11 @@ import { AllToolsPage } from './pages/AllToolsPage';
 import { CategoriesPage } from './pages/CategoriesPage';
 import { CategoryDetailPage } from './pages/CategoryDetailPage';
 import { ToolDetailPage } from './pages/ToolDetailPage';
-import { CountriesPage } from './pages/CountriesPage';
-import { CountryPage } from './pages/CountryPage';
+import { GuidesPage } from './pages/GuidesPage';
+import { GuideDetailPage } from './pages/GuideDetailPage';
 import { SavedToolsPage } from './pages/SavedToolsPage';
 import { AboutPage } from './pages/AboutPage';
+import { AboutFounderPage } from './pages/AboutFounderPage';
 import { ContactPage } from './pages/ContactPage';
 import {
   AdvertisingPolicyPage,
@@ -27,10 +28,26 @@ import {
 import { CATALOG_TOOLS } from './data/tools';
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
+    if (hash) {
+      const targetId = hash.replace(/^#/, '');
+      const scrollToTarget = () => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return true;
+        }
+        return false;
+      };
+      if (!scrollToTarget()) {
+        const timer = window.setTimeout(scrollToTarget, 120);
+        return () => window.clearTimeout(timer);
+      }
+      return;
+    }
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-  }, [pathname]);
+  }, [pathname, hash]);
   return null;
 }
 
@@ -84,14 +101,16 @@ export default function App() {
                 <Route path="/categories/" element={<CategoriesPage />} />
                 <Route path="/categories/:slug" element={<CategoryDetailPage />} />
                 <Route path="/categories/:slug/" element={<CategoryDetailPage />} />
-                <Route path="/countries" element={<CountriesPage />} />
-                <Route path="/countries/" element={<CountriesPage />} />
-                <Route path="/country/:code" element={<CountryPage />} />
-                <Route path="/country/:code/" element={<CountryPage />} />
+                <Route path="/guides" element={<GuidesPage />} />
+                <Route path="/guides/" element={<GuidesPage />} />
+                <Route path="/guides/:slug" element={<GuideDetailPage />} />
+                <Route path="/guides/:slug/" element={<GuideDetailPage />} />
                 <Route path="/saved" element={<SavedToolsPage />} />
                 <Route path="/saved/" element={<SavedToolsPage />} />
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="/about/" element={<AboutPage />} />
+                <Route path="/about-founder" element={<AboutFounderPage />} />
+                <Route path="/about-founder/" element={<AboutFounderPage />} />
                 <Route path="/contact" element={<ContactPage />} />
                 <Route path="/contact/" element={<ContactPage />} />
                 <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
